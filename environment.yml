@@ -1,0 +1,25 @@
+# Entorno conda del Proyecto 1 (dcsw-pry1), con las versiones probadas en el taller.
+# Crear una vez desde la raíz de mi-stand:   conda env create -f environment.yml
+# Activar en cada terminal nueva:            conda activate dcsw-pry1
+# Comprobar:  python -c "import onnxruntime, ultralytics, pdoc; print(onnxruntime.__version__, ultralytics.__version__, pdoc.__version__)"
+name: dcsw-pry1
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.6.0+cpu
+      - torchvision==0.21.0+cpu
+      - ultralytics==8.4.236
+      - onnx==1.23.2
+      - onnxslim==0.1.98
+      - onnxruntime==1.17.0
+      - numpy==1.26.4
+      - pandas
+      - matplotlib
+      - pyyaml
+      - pdoc
+      - jupyterlab

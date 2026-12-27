@@ -1,0 +1,45 @@
+# --- Pesos y entrenamientos (se regeneran; NO se suben) ---
+*.pt
+*.pth
+yolo26n.pt
+runs/**
+!runs/stand/
+!runs/stand/results.csv
+!runs/stand/args.yaml
+
+# --- Entorno de Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Entorno y secretos ---
+.env
+*.key
+*.pem
+
+# --- Zips y temporales ---
+dataset.zip
+*.zip
+*.7z
+*.log
+tmp/
+salida_prueba/
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# --- Lo que SÍ se versiona (no añadir reglas que ignoren esto) ---
+# datos/dataset/       imágenes, etiquetas y data.yaml del entrenamiento y la validación
+# datos/prueba/        las 30 fotos de la prueba aparte y sus etiquetas
+# datos/CREDITOS.csv   autoría y licencia de cada imagen
+# app/backend/assets/stand.onnx   el modelo exportado (opset 17)
+# docs/                todos los documentos, incluida docs/api/

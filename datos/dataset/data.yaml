@@ -1,0 +1,12 @@
+# Dataset del stand «Reciclaje» · Lucas López López
+# Formato YOLO: un .txt por imagen en train/labels y val/labels,
+# con una línea por objeto: <clase> <cx> <cy> <ancho> <alto> (valores entre 0 y 1).
+# Las clases van en minúsculas, sin tildes y sin espacios: son las que dibuja la app.
+# El orden de esta lista es el número de clase que va en la primera columna de cada .txt.
+train: train/images
+val: val/images
+names:
+  0: botella
+  1: lata
+  2: bolsa
+  3: caja
