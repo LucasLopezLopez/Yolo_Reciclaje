@@ -1,35 +1,25 @@
-"""Procesador ONNX del stand «Reciclaje» (operación 9 de la app de la feria).
-
-Reconoce cuatro clases de envases (``botella``, ``lata``, ``bolsa`` y ``caja``) con un
-modelo YOLO26n exportado a ONNX (opset 17) y devuelve el fotograma con las cajas,
-la clase, la puntuación y la latencia de inferencia dibujadas.
-
-El procesador es un adaptador entre la app y el modelo: cumple el contrato de la
-operación 9, ``process(frame BGR) -> frame BGR`` del mismo tamaño, y se apoya solo en
-``onnxruntime``, NumPy y OpenCV (ni ``ultralytics`` ni ``torch`` en tiempo de ejecución).
-
-Cada fotograma pasa por cuatro etapas, una por método:
-
-1. :meth:`DetectorStandProcessor.preprocesar`: letterbox, BGR a RGB, HWC a NCHW y
-   valores de 0 a 1.
-2. :meth:`DetectorStandProcessor.inferir`: ejecuta el modelo; la salida tiene la forma
-   ``[1, 4 + n_clases, N]`` (por ejemplo ``[1, 8, 8400]`` con cuatro clases).
-3. :meth:`DetectorStandProcessor.posprocesar`: filtro de confianza, NMS, deshacer el
-   letterbox y recortar las cajas al borde del fotograma.
-4. :meth:`DetectorStandProcessor.dibujar`: cajas, nombre de la clase y puntuación, y
-   una línea inferior con el número de objetos y la latencia mediana.
-
-Los nombres y el número de clases se leen de los metadatos que ``ultralytics`` escribe
-dentro del ONNX al exportar: si el modelo cambia de clases, este fichero no cambia.
-
-Los umbrales se pueden cambiar sin tocar el código con las variables de entorno
-``STAND_CONF`` (confianza mínima, 0,40 por defecto) y ``STAND_IOU`` (solape máximo en
-el NMS, 0,45 por defecto). La correspondencia entre clase y contenedor de reciclaje
-está en :data:`CONTENEDOR_POR_CLASE` y la consulta :func:`contenedor_de`.
 """
+Detector del stand «Reciclaje» (operación 9): un YOLO propio exportado a ONNX (opset 17) y ejecutado con onnxruntime.
 
-from __future__ import annotations
+Reconoce cuatro clases de envases (`botella`, `lata`, `bolsa`, `caja`) y, para el panel de la app, dice a qué
+contenedor va cada una (`CONTENEDOR_POR_CLASE`). No usa torch ni ultralytics: solo onnxruntime, NumPy y OpenCV.
 
+Contrato de la app: `process(frame BGR) -> frame BGR del mismo tamaño`. Esta clase cumple ese contrato con un
+modelo ONNX.
+
+Cada fotograma pasa por cuatro etapas, un método cada una:
+
+1. `preprocesar`: letterbox a `size × size`, BGR → RGB, HWC → NCHW, `float32` en [0, 1].
+2. `inferir`: el modelo; salida `[1, 4 + n_clases, N]` (cx, cy, w, h y la puntuación de cada clase).
+3. `posprocesar`: filtro de confianza, NMS, deshacer el letterbox y recortar las cajas al fotograma.
+4. `dibujar`: cajas, clase y puntuación, y una línea con el número de objetos y la latencia.
+
+Parámetros (variables de entorno, se leen al importar):
+
+- `STAND_CONF` (0.40): umbral de confianza.
+- `STAND_IOU` (0.45): umbral de solape del NMS.
+- `STAND_MODELO` (`assets/stand.onnx`): ruta del modelo.
+"""
 import ast
 import os
 import time
@@ -39,216 +29,166 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-# --- Parámetros del procesador (ningún número mágico suelto en el código) ---
+# Relativa a app/backend, que es la carpeta de trabajo del contenedor (/app). No se calcula con __file__: pdoc
+# enseñaría la ruta absoluta del equipo donde se genera la documentación.
+MODELO = os.environ.get("STAND_MODELO", "assets/stand.onnx")
 
-#: Confianza mínima para quedarse una candidata. Se cambia con ``STAND_CONF``.
-CONF = float(os.environ.get("STAND_CONF", "0.40"))
+CONF = float(os.environ.get("STAND_CONF", "0.40"))   # umbral de confianza
+IOU = float(os.environ.get("STAND_IOU", "0.45"))     # umbral de solape para NMS
 
-#: Solape máximo (IoU) para que el NMS suprima una caja. Se cambia con ``STAND_IOU``.
-IOU = float(os.environ.get("STAND_IOU", "0.45"))
+GRIS_RELLENO = 114          # el gris con el que YOLO rellena el letterbox al entrenar
+ESCALA_PIXEL = 255.0        # los píxeles llegan en [0, 255] y el modelo los espera en [0, 1]
+N_COORDENADAS = 4           # las 4 primeras filas de la salida son la caja (cx, cy, w, h); el resto, una por clase
+VENTANA_LATENCIA = 30       # cuántas inferencias entran en la mediana que se ve en el vídeo
 
-#: Gris con el que YOLO rellena las bandas del letterbox al entrenar.
-GRIS_RELLENO = 114
-
-#: Los píxeles llegan de 0 a 255 y el modelo los espera de 0 a 1.
-ESCALA_PIXEL = 255.0
-
-#: Las 4 primeras filas de la salida son la caja (cx, cy, ancho, alto); el resto, clases.
-N_COORDENADAS = 4
-
-#: Cuántas inferencias entran en la mediana de latencia que se dibuja en el vídeo.
-VENTANA_LATENCIA = 30
-
-#: Grosor (px) de las cajas y del texto, y margen (px) para que el texto no se corte.
-GROSOR = 2
-MARGEN = 12
-
-#: Fuente y tamaño del texto dibujado con OpenCV.
-FUENTE = cv2.FONT_HERSHEY_SIMPLEX
-TAM_FUENTE = 0.5
-
-#: Color blanco (BGR) para la línea inferior de latencia.
+# Un color fijo por clase (BGR), para que la misma clase se vea siempre igual
+COLORES = [(0, 200, 0), (0, 140, 255), (255, 80, 0), (200, 0, 200)]
 BLANCO = (255, 255, 255)
+FUENTE, TAM_FUENTE, GROSOR = cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2
+MARGEN = 12                 # píxeles entre el texto y el borde (o la caja)
 
-#: Un color BGR por clase. Si hay más clases que colores, se reutilizan con ``%``.
-COLORES = [
-    (0, 180, 255),    # 0 botella · naranja
-    (255, 160, 0),    # 1 lata    · azul
-    (0, 180, 0),      # 2 bolsa   · verde
-    (200, 80, 200),   # 3 caja    · malva
-    (0, 215, 255),    # 4 (reserva)
-    (180, 0, 180),    # 5 (reserva)
-]
-
-#: Correspondencia clase -> contenedor que se muestra en el panel del frontend.
-#: Es la regla del stand: botella, lata y bolsa van al amarillo (plástico y metal);
-#: la caja de cartón va al azul (papel y cartón).
+# Regla del stand (decisión 6.1 C): contenedor que se muestra en el panel de la app para cada clase.
+# botella, lata y bolsa son envases de plástico o metal (contenedor amarillo); caja es papel y cartón (azul).
 CONTENEDOR_POR_CLASE = {
     "botella": "amarillo",
     "lata": "amarillo",
     "bolsa": "amarillo",
     "caja": "azul",
 }
-
-#: Texto para una clase que no esté en el diccionario anterior.
-CONTENEDOR_DESCONOCIDO = "desconocido"
-
-#: Ruta por defecto del modelo: ``app/backend/assets/stand.onnx``, calculada desde
-#: este fichero para que funcione se llame desde donde se llame.
-RUTA_MODELO_POR_DEFECTO = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "stand.onnx"
-)
+CONTENEDOR_DESCONOCIDO = "desconocido"   # para una clase que no esté en la tabla (p. ej. un modelo de ejemplo)
 
 
 def contenedor_de(clase: str) -> str:
     """Devuelve el contenedor de reciclaje que corresponde a una clase.
 
     Args:
-        clase: Nombre de la clase tal como lo guarda el modelo (``botella``, ``lata``,
-            ``bolsa`` o ``caja``).
+        clase: nombre de la clase tal como está en los metadatos del modelo (`botella`, `lata`, `bolsa`, `caja`).
 
     Returns:
-        ``"amarillo"`` para botella, lata y bolsa; ``"azul"`` para caja; y
-        ``"desconocido"`` para cualquier otro nombre.
+        `"amarillo"` para botella, lata y bolsa; `"azul"` para caja; `"desconocido"` para cualquier otra.
     """
     return CONTENEDOR_POR_CLASE.get(clase, CONTENEDOR_DESCONOCIDO)
 
 
-class DetectorStandProcessor:
-    """Detector de envases del stand «Reciclaje» sobre un modelo ONNX.
+def letterbox(img: np.ndarray, size: int) -> tuple[np.ndarray, float, int, int]:
+    """Redimensiona sin deformar y rellena con gris hasta `size × size`.
 
-    Se construye una sola vez (al arrancar la app) y se reutiliza en cada fotograma:
-    el constructor abre la sesión de ``onnxruntime`` en CPU y lee del modelo el tamaño
-    de entrada y los nombres de las clases.
+    Args:
+        img: imagen BGR `uint8` de forma `(alto, ancho, 3)`.
+        size: lado del cuadrado de salida (el tamaño de entrada del modelo).
+
+    Returns:
+        `(lienzo, r, left, top)`: el lienzo `uint8` `(size, size, 3)`, la escala aplicada y el relleno
+        a la izquierda y arriba, en píxeles. Con `r`, `left` y `top` se deshace el cambio en `posprocesar`.
+    """
+    h, w = img.shape[:2]
+    r = min(size / h, size / w)                       # escala que cabe en los dos ejes
+    nh, nw = round(h * r), round(w * r)
+    top, left = (size - nh) // 2, (size - nw) // 2    # relleno centrado
+    lienzo = np.full((size, size, 3), GRIS_RELLENO, np.uint8)
+    lienzo[top:top + nh, left:left + nw] = cv2.resize(img, (nw, nh))
+    return lienzo, r, left, top
+
+
+class DetectorStandProcessor:
+    """Detecta los envases del stand «Reciclaje» con un modelo ONNX propio.
+
+    El tamaño de entrada y las clases se leen del propio modelo al crear el objeto: no se escriben a mano.
 
     Attributes:
-        sesion: Sesión de ``onnxruntime`` que ejecuta el grafo en CPU.
-        nombre_entrada: Nombre del tensor de entrada que espera el modelo.
-        size: Tamaño de la entrada (el ``imgsz`` de la exportación, grabado en el modelo).
-        clases: Diccionario ``{índice: nombre}`` leído de los metadatos del ONNX.
-        tiempos: Latencia en milisegundos de las últimas :data:`VENTANA_LATENCIA`
-            inferencias, para calcular la mediana que se dibuja.
+        size: lado de la entrada del modelo, en píxeles (640 en este proyecto).
+        clases: `{índice: nombre}`, de los metadatos `names` del ONNX.
+        tiempos: las últimas latencias de `inferir`, en ms.
     """
 
-    def __init__(self, ruta_modelo: str | None = None) -> None:
-        """Abre el modelo ONNX y comprueba que es coherente con sus metadatos.
+    def __init__(self, ruta_modelo: str = MODELO):
+        """Carga el modelo y lee de él el tamaño de entrada y las clases.
 
         Args:
-            ruta_modelo: Ruta del ``.onnx``. Si es ``None`` se usa
-                :data:`RUTA_MODELO_POR_DEFECTO` (``app/backend/assets/stand.onnx``).
+            ruta_modelo: ruta del `.onnx` (por defecto `assets/stand.onnx`, relativa a `app/backend`).
 
         Raises:
-            FileNotFoundError: Si el fichero del modelo no existe.
-            ValueError: Si el número de clases de la salida no coincide con los nombres
-                guardados en los metadatos.
-            onnxruntime.capi.onnxruntime_pybind11_state.Fail: Si el modelo no se puede
-                abrir (por ejemplo, un IR mayor que el que admite ``onnxruntime 1.17.0``).
+            FileNotFoundError: si no existe el modelo.
+            ValueError: si el número de clases de la salida no coincide con el de los metadatos.
         """
-        ruta_modelo = ruta_modelo or RUTA_MODELO_POR_DEFECTO
         if not os.path.exists(ruta_modelo):
-            raise FileNotFoundError(
-                f"No existe el modelo {ruta_modelo}: cópialo a backend/assets/"
-            )
+            raise FileNotFoundError(f"No existe el modelo {ruta_modelo}: cópialo a backend/assets/")
         self.sesion = ort.InferenceSession(ruta_modelo, providers=["CPUExecutionProvider"])
         entrada = self.sesion.get_inputs()[0]
         self.nombre_entrada = entrada.name
-        self.size = int(entrada.shape[2])  # imgsz de la exportación, grabado en el modelo
+        self.size = int(entrada.shape[2])             # imgsz de la exportación, grabado en el modelo
+
         # ultralytics guarda {0: 'clase', ...} en los metadatos del ONNX
         meta = self.sesion.get_modelmeta().custom_metadata_map
         self.clases = ast.literal_eval(meta["names"]) if "names" in meta else {}
         n_salida = self.sesion.get_outputs()[0].shape[1] - N_COORDENADAS
         if len(self.clases) != n_salida:
-            raise ValueError(
-                f"El modelo tiene {n_salida} clases y los metadatos {len(self.clases)}"
-            )
-        self.tiempos: deque[float] = deque(maxlen=VENTANA_LATENCIA)
+            raise ValueError(f"El modelo tiene {n_salida} clases y los metadatos {len(self.clases)}")
 
-    # --- Etapa 1: preprocesar -------------------------------------------------
+        self.tiempos = deque(maxlen=VENTANA_LATENCIA)
+        print(f"[DetectorStand] {os.path.basename(ruta_modelo)} · entrada {entrada.shape} · "
+              f"clases {self.clases} · conf {CONF} · iou {IOU}")
 
-    def letterbox(self, img: np.ndarray):
-        """Escala la imagen sin deformarla y la centra en un lienzo cuadrado gris.
-
-        Args:
-            img: Imagen BGR de entrada, de cualquier tamaño (``alto x ancho x 3``).
-
-        Returns:
-            Una tupla ``(lienzo, r, left, top)``: el lienzo cuadrado de
-            ``self.size x self.size`` con la imagen escalada y centrada, la escala
-            ``r`` aplicada, y los píxeles de relleno a la izquierda y arriba.
-        """
-        h, w = img.shape[:2]
-        r = min(self.size / h, self.size / w)            # escala que cabe en los dos ejes
-        nh, nw = round(h * r), round(w * r)
-        top, left = (self.size - nh) // 2, (self.size - nw) // 2  # relleno centrado
-        lienzo = np.full((self.size, self.size, 3), GRIS_RELLENO, np.uint8)
-        lienzo[top:top + nh, left:left + nw] = cv2.resize(img, (nw, nh))
-        return lienzo, r, left, top
-
-    def preprocesar(self, frame: np.ndarray):
-        """Convierte un fotograma BGR en el tensor ``[1, 3, size, size]`` del modelo.
+    def preprocesar(self, frame: np.ndarray) -> tuple[np.ndarray, float, int, int]:
+        """Convierte un fotograma en la entrada del modelo.
 
         Args:
-            frame: Fotograma BGR del mismo tipo que llega a ``process``.
+            frame: fotograma BGR `uint8` `(alto, ancho, 3)`, de cualquier tamaño.
 
         Returns:
-            Una tupla ``(x, r, left, top)``: el tensor ``float32`` en formato NCHW con
-            valores de 0 a 1, y los datos del letterbox para deshacerlo después.
+            `(x, r, left, top)`: `x` es `float32` `(1, 3, size, size)` en RGB y [0, 1]; `r`, `left` y `top`, los
+            de `letterbox`.
         """
-        x, r, left, top = self.letterbox(frame)
-        x = x[:, :, ::-1].transpose(2, 0, 1)[None]        # BGR -> RGB, HWC -> NCHW
+        x, r, left, top = letterbox(frame, self.size)
+        x = x[:, :, ::-1].transpose(2, 0, 1)[None]                # BGR -> RGB, HWC -> NCHW
         x = np.ascontiguousarray(x, dtype=np.float32) / ESCALA_PIXEL
         return x, r, left, top
 
-    # --- Etapa 2: inferir -----------------------------------------------------
-
     def inferir(self, x: np.ndarray) -> np.ndarray:
-        """Ejecuta el modelo y devuelve su salida bruta.
+        """Ejecuta el modelo y guarda su latencia en `tiempos`.
 
         Args:
-            x: Tensor de entrada preparado por :meth:`preprocesar`.
+            x: la salida de `preprocesar`, `(1, 3, size, size)`.
 
         Returns:
-            La salida del modelo, con forma ``[1, 4 + n_clases, N]``.
+            `float32` `(1, 4 + n_clases, N)`: una columna por candidata (N = 8400 con 640 px).
         """
         t = time.perf_counter()
         y = self.sesion.run(None, {self.nombre_entrada: x})[0]
         self.tiempos.append((time.perf_counter() - t) * 1000)
         return y
 
-    # --- Etapa 3: posprocesar -------------------------------------------------
-
     def posprocesar(self, y: np.ndarray, r: float, left: int, top: int,
-                    ancho: int, alto: int) -> list[tuple[int, int, int, int, int, float]]:
-        """Filtra candidatas con CONF, aplica el NMS y devuelve las cajas en el fotograma.
+                    alto: int, ancho: int) -> list[tuple[int, int, int, int, int, float]]:
+        """Pasa de la salida del modelo a las detecciones del fotograma.
+
+        Filtra por `CONF`, aplica NMS con `IOU`, deshace el letterbox y recorta cada caja al fotograma.
 
         Args:
-            y: Salida bruta del modelo ``[1, 4 + n_clases, N]``.
-            r: Escala que aplicó el letterbox.
-            left: Relleno a la izquierda del letterbox.
-            top: Relleno arriba del letterbox.
-            ancho: Ancho del fotograma original en píxeles.
-            alto: Alto del fotograma original en píxeles.
+            y: la salida de `inferir`, `(1, 4 + n_clases, N)`.
+            r, left, top: los de `preprocesar`.
+            alto, ancho: tamaño del fotograma original.
 
         Returns:
-            Lista de tuplas ``(x0, y0, x1, y1, clase, puntuacion)`` en píxeles del
-            fotograma, con las cajas ya recortadas al borde. Lista vacía si ninguna
-            candidata supera :data:`CONF`.
+            `[(x0, y0, x1, y1, clase, puntuación)]` en píxeles del fotograma. Lista vacía si no hay
+            ninguna candidata por encima del umbral.
         """
-        pred = y[0].T                                       # (N, 4 + n): una fila por candidata
-        puntuaciones = pred[:, N_COORDENADAS:].max(axis=1)  # la mejor clase de cada candidata
+        pred = y[0].T                                              # (N, 4 + n): una fila por candidata
+        puntuaciones = pred[:, N_COORDENADAS:].max(axis=1)         # la mejor clase de cada candidata
         clases = pred[:, N_COORDENADAS:].argmax(axis=1)
         ok = puntuaciones > CONF
-        if not ok.any():                                    # caso límite: nada por encima del umbral
+        if not ok.any():                                           # caso límite: nada por encima del umbral
             return []
         cajas, puntuaciones, clases = pred[ok, :N_COORDENADAS].copy(), puntuaciones[ok], clases[ok]
-        cajas[:, 0] -= cajas[:, 2] / 2                       # centro -> esquina superior izquierda
+        cajas[:, 0] -= cajas[:, 2] / 2                             # centro -> esquina superior izquierda
         cajas[:, 1] -= cajas[:, 3] / 2
+
         # NMS: de varias cajas que solapan sobre el mismo objeto, se queda la de más puntuación
         indices = cv2.dnn.NMSBoxes(cajas.tolist(), puntuaciones.tolist(), CONF, IOU)
-        resultado: list[tuple[int, int, int, int, int, float]] = []
+        resultado = []
         for i in np.array(indices).flatten():
             cx0, cy0, w, h = cajas[i]
-            x0, y0 = (cx0 - left) / r, (cy0 - top) / r       # deshacer el letterbox
+            x0, y0 = (cx0 - left) / r, (cy0 - top) / r             # deshacer el letterbox
             x1, y1 = x0 + w / r, y0 + h / r
             # caso límite: una caja que se sale del fotograma (objeto cortado en el borde) se recorta
             x0, x1 = np.clip([x0, x1], 0, ancho - 1)
@@ -257,46 +197,47 @@ class DetectorStandProcessor:
         return resultado
 
     def detectar(self, frame: np.ndarray) -> list[tuple[int, int, int, int, int, float]]:
-        """Encadena preprocesar, inferir y posprocesar sobre un fotograma.
+        """Las tres primeras etapas seguidas: fotograma → detecciones.
 
         Args:
-            frame: Fotograma BGR de cualquier tamaño.
+            frame: fotograma BGR `uint8` `(alto, ancho, 3)`.
 
         Returns:
-            Lista de detecciones ``(x0, y0, x1, y1, clase, puntuacion)`` en píxeles
-            del fotograma. Lista vacía si no hay nada que supere :data:`CONF`.
+            Lo mismo que `posprocesar`.
         """
         x, r, left, top = self.preprocesar(frame)
         y = self.inferir(x)
-        alto, ancho = frame.shape[:2]
-        return self.posprocesar(y, r, left, top, ancho, alto)
+        return self.posprocesar(y, r, left, top, *frame.shape[:2])
 
-    # --- Etapa 4: dibujar -----------------------------------------------------
-
-    def latencia_ms(self) -> float:
-        """Devuelve la mediana (ms) de las últimas :data:`VENTANA_LATENCIA` inferencias.
-
-        Returns:
-            La mediana en milisegundos, o ``0.0`` si todavía no se ha inferido nada.
-        """
-        if not self.tiempos:
-            return 0.0
-        return float(np.median(self.tiempos))
-
-    def dibujar(self, frame: np.ndarray,
-                detecciones: list[tuple[int, int, int, int, int, float]]) -> np.ndarray:
-        """Devuelve una copia del fotograma con las detecciones y la latencia dibujadas.
-
-        Cada caja se pinta con el color de su clase y la etiqueta ``clase puntuacion``
-        (por ejemplo ``botella 0.86``). Abajo del todo se escribe el número de objetos
-        y la latencia mediana. El texto es solo ASCII: ``cv2.putText`` no dibuja tildes.
+    def contenedores(self, detecciones: list[tuple[int, int, int, int, int, float]]) -> list[str]:
+        """Traduce las detecciones a los contenedores recomendados, sin repetir y en orden de aparición.
 
         Args:
-            frame: Fotograma BGR original; no se modifica.
-            detecciones: Lista devuelta por :meth:`detectar`.
+            detecciones: la salida de `detectar` o `posprocesar`.
 
         Returns:
-            Copia del fotograma con las cajas y los textos.
+            Lista de contenedores, por ejemplo `["amarillo", "azul"]`; vacía si no hay detecciones.
+        """
+        vistos = []
+        for *_, clase, _puntuacion in detecciones:
+            contenedor = contenedor_de(self.clases.get(clase, ""))
+            if contenedor not in vistos:
+                vistos.append(contenedor)
+        return vistos
+
+    def latencia_ms(self) -> float:
+        """Mediana de las últimas `VENTANA_LATENCIA` inferencias, en ms (solo el modelo; 0 si aún no hay)."""
+        return float(np.median(self.tiempos)) if self.tiempos else 0.0
+
+    def dibujar(self, frame: np.ndarray, detecciones: list) -> np.ndarray:
+        """Dibuja las detecciones sobre una copia del fotograma.
+
+        Args:
+            frame: fotograma BGR original; no se modifica.
+            detecciones: la salida de `posprocesar`.
+
+        Returns:
+            Copia BGR del mismo tamaño con las cajas y, abajo, el número de objetos y la latencia.
         """
         salida = frame.copy()
         for x0, y0, x1, y1, c, p in detecciones:
@@ -310,37 +251,22 @@ class DetectorStandProcessor:
                     (10, salida.shape[0] - MARGEN), FUENTE, TAM_FUENTE, BLANCO, GROSOR, cv2.LINE_AA)
         return salida
 
-    # --- Contrato de la app ----------------------------------------------------
-
     def process(self, frame: np.ndarray) -> np.ndarray:
-        """Procesa un fotograma: detecta envases y los devuelve dibujados.
-
-        Es el único método que llama la app (operación 9). Cumple el contrato
-        ``frame BGR -> frame BGR`` del mismo tamaño.
-
-        Args:
-            frame: Fotograma BGR recibido de la cámara o del vídeo.
-
-        Returns:
-            Copia del fotograma con las cajas, sus etiquetas y la línea de latencia.
-        """
+        """Contrato de la app: fotograma BGR → fotograma BGR del mismo tamaño con las detecciones dibujadas."""
         return self.dibujar(frame, self.detectar(frame))
 
-    def contenedores(self, detecciones: list[tuple[int, int, int, int, int, float]]) -> list[str]:
-        """Traduce detecciones a contenedores de reciclaje, sin repetir y en orden.
+    def procesar_con_contenedores(self, frame: np.ndarray) -> tuple[np.ndarray, list[str]]:
+        """Como `process`, pero devuelve también los contenedores recomendados para el panel de la app.
 
-        Es la regla que usa el panel del frontend de la operación 9: cada clase se
-        convierte con :func:`contenedor_de` y se quitan los contenedores repetidos.
+        Hace una sola inferencia por fotograma: las detecciones que se dibujan son las mismas que se traducen a
+        contenedores.
 
         Args:
-            detecciones: Lista devuelta por :meth:`detectar`.
+            frame: fotograma BGR `uint8` `(alto, ancho, 3)`.
 
         Returns:
-            Lista de contenedores, por ejemplo ``["azul", "amarillo"]``.
+            `(fotograma, contenedores)`: la copia con las cajas dibujadas (como `process`) y la lista de
+            contenedores de `contenedores`.
         """
-        vistos: list[str] = []
-        for *_, c, _p in detecciones:
-            contenedor = contenedor_de(self.clases.get(c, ""))
-            if contenedor not in vistos:
-                vistos.append(contenedor)
-        return vistos
+        detecciones = self.detectar(frame)
+        return self.dibujar(frame, detecciones), self.contenedores(detecciones)

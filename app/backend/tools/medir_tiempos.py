@@ -1,128 +1,62 @@
-"""Mide la latencia del modelo ONNX en la app y, si se le da, la del ``.pt``.
-
-Sirve para el ejemplo 3 de la parte B («¿.pt o .onnx, con tu modelo?») y para el
-registro 1 de ``docs/decisiones.md``. Mide tres cosas comparables:
-
-* tiempo de importación de las librerías (en un proceso nuevo, para que sea real);
-* tiempo por imagen (mediana), con el mismo tamaño de entrada 640;
-* tamaño en disco del paquete principal (``onnxruntime`` u ``ultralytics``/``torch``).
-
-Uso, desde ``app/backend`` con el entorno activado::
-
-    python tools/medir_tiempos.py assets/stand.onnx ../../datos/prueba/images
-    python tools/medir_tiempos.py assets/stand.onnx ../../datos/prueba/images ruta/a/best.pt
 """
+Mide en qué se va el tiempo del detector, FUERA de la app (registros 1 y 2 de docs/decisiones.md).
 
-from __future__ import annotations
+Desde la carpeta app/backend, con el entorno de conda activado:
+    python tools/medir_tiempos.py assets/stand.onnx CARPETA_IMAGENES            # solo el .onnx
+    python tools/medir_tiempos.py assets/stand.onnx CARPETA_IMAGENES best.pt    # y además el .pt con ultralytics
 
-import argparse
-import pathlib
+Pasa todas las imágenes 3 veces y da la mediana de cada medida, en milisegundos:
+  - session.run: solo el modelo (C++ dentro de onnxruntime)
+  - detectar():  letterbox + NCHW + modelo + filtro + NMS + reescalado
+  - process():   detectar() + dibujar las cajas
+  - .pt:         ultralytics haciendo el mismo trabajo que detectar() (pre + modelo + NMS)
+"""
+import os
 import statistics
-import subprocess
 import sys
 import time
 
-# Se importa el fichero del procesador directamente, como en probar_detector.py.
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "processors"))
+import cv2
 
-from detector_stand import DetectorStandProcessor  # noqa: E402
+# Se importa el fichero del detector y no el paquete processors/ (su __init__.py carga mediapipe y las demás operaciones)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "processors"))
+from detector_stand import CONF, DetectorStandProcessor              # noqa: E402
 
-EXTENSIONES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
-IMGSZ = 640
-
-
-def _tiempo_importacion(codigo: str) -> float:
-    """Mide en milisegundos cuánto tarda un ``import`` en un proceso Python nuevo."""
-    plantilla = "import time; t = time.perf_counter(); {codigo}; print((time.perf_counter() - t) * 1000)"
-    salida = subprocess.check_output([sys.executable, "-c", plantilla.format(codigo=codigo)], text=True)
-    return float(salida.strip().splitlines()[-1])
+PASADAS = 3
 
 
-def _tamano_paquete(modulo: str) -> str:
-    """Devuelve el tamaño en disco (MB) del paquete de un módulo, o ``n/d`` si falla."""
-    codigo = (
-        "import importlib.util, os; "
-        f"s = importlib.util.find_spec({modulo!r}); "
-        "p = os.path.dirname(s.origin) if s and s.origin else None; "
-        "total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(p) for f in fs) if p else 0; "
-        "print(round(total / 1e6, 1))"
-    )
-    try:
-        salida = subprocess.check_output([sys.executable, "-c", codigo], text=True)
-        return f"{float(salida.strip().splitlines()[-1]):.1f} MB"
-    except Exception:  # noqa: BLE001 - solo es informativo
-        return "n/d"
+def ms(funcion, img):
+    """Tiempo de una llamada, en milisegundos."""
+    t = time.perf_counter()
+    funcion(img)
+    return (time.perf_counter() - t) * 1000
 
 
-def main() -> int:
-    """Punto de entrada: mide ONNX (siempre) y ``.pt`` (si se pasa) y saca la tabla."""
-    parser = argparse.ArgumentParser(description="Mide latencia e importación del modelo ONNX y del .pt.")
-    parser.add_argument("modelo_onnx", help="ruta del .onnx (por ejemplo assets/stand.onnx)")
-    parser.add_argument("carpeta", help="carpeta con las imágenes de prueba (por ejemplo ../../datos/prueba/images)")
-    parser.add_argument("modelo_pt", nargs="?", default=None, help="ruta opcional de best.pt para comparar")
-    args = parser.parse_args()
+modelo, carpeta = sys.argv[1:3]
+ruta_pt = sys.argv[3] if len(sys.argv) > 3 else None
+det = DetectorStandProcessor(modelo)
+nombres = sorted(f for f in os.listdir(carpeta) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+imagenes = [cv2.imread(os.path.join(carpeta, f)) for f in nombres]
+det.detectar(imagenes[0])                                    # calentamiento: la primera llamada es más lenta
 
-    import cv2
+t_detectar, t_run, t_process = [], [], []
+for _ in range(PASADAS):
+    for img in imagenes:
+        t_detectar.append(ms(det.detectar, img))
+        t_run.append(det.tiempos[-1])                        # detectar() guarda lo que tardó session.run
+        t_process.append(ms(det.process, img))
 
-    imagenes = sorted(p for p in pathlib.Path(args.carpeta).iterdir() if p.suffix.lower() in EXTENSIONES)
-    if not imagenes:
-        print(f"No hay imágenes en {args.carpeta}", file=sys.stderr)
-        return 1
-    frames = [(p, cv2.imread(str(p))) for p in imagenes]
-    frames = [(p, f) for p, f in frames if f is not None]
+d, r = statistics.median(t_detectar), statistics.median(t_run)
+print(f"{len(imagenes)} imágenes × {PASADAS} pasadas · medianas en ms")
+print(f"session.run (solo el modelo)          {r:6.1f}")
+print(f"detectar() (pre + modelo + post)      {d:6.1f}")
+print(f"  parte en Python (detectar - run)    {d - r:6.1f}  ({(d - r) / d:.0%} de detectar)")
+print(f"process() (detectar + dibujar)        {statistics.median(t_process):6.1f}")
 
-    print(f"Imágenes: {len(frames)} · tamaño de entrada: {IMGSZ} px · CPU")
-    print()
-    print(f"{'':<28}{'ONNX (onnxruntime)':>22}")
-    print("-" * 50)
-    t_import_onnx = _tiempo_importacion("import onnxruntime, numpy, cv2")
-    print(f"{'Tiempo de import (ms)':<28}{t_import_onnx:>22.0f}")
-
-    procesador = DetectorStandProcessor(args.modelo_onnx)
-    tiempos_onnx = []
-    for _p, frame in frames:
-        t = time.perf_counter()
-        procesador.detectar(frame)
-        tiempos_onnx.append((time.perf_counter() - t) * 1000)
-    med_onnx = statistics.median(tiempos_onnx)
-    print(f"{'Tiempo por imagen, mediana (ms)':<28}{med_onnx:>22.1f}")
-    print(f"{'Paquete onnxruntime (disco)':<28}{_tamano_paquete('onnxruntime'):>22}")
-
-    if args.modelo_pt:
-        from ultralytics import YOLO  # importación perezosa: solo si se pide comparar
-
-        t_import_pt = _tiempo_importacion("from ultralytics import YOLO")
-        modelo = YOLO(args.modelo_pt)
-        tiempos_pt = []
-        for _p, frame in frames:
-            t = time.perf_counter()
-            modelo.predict(frame, imgsz=IMGSZ, conf=procesador_conf(), iou=procesador_iou(), verbose=False)
-            tiempos_pt.append((time.perf_counter() - t) * 1000)
-        med_pt = statistics.median(tiempos_pt)
-        print()
-        print(f"{'':<28}{'ONNX (onnxruntime)':>22}{'.pt (ultralytics)':>22}")
-        print("-" * 72)
-        print(f"{'Tiempo de import (ms)':<28}{t_import_onnx:>22.0f}{t_import_pt:>22.0f}")
-        print(f"{'Tiempo por imagen, mediana (ms)':<28}{med_onnx:>22.1f}{med_pt:>22.1f}")
-        print(f"{'Paquete principal (disco)':<28}{_tamano_paquete('onnxruntime'):>22}{_tamano_paquete('torch'):>22}")
-        print()
-        print("Nota: torch incluye sus propias dependencias; ultralytics añade además su paquete.")
-    return 0
-
-
-def procesador_conf() -> float:
-    """Umbral de confianza con el que se compara el ``.pt`` (el mismo de ``detector_stand``)."""
-    import detector_stand
-
-    return detector_stand.CONF
-
-
-def procesador_iou() -> float:
-    """Umbral de IoU del NMS con el que se compara el ``.pt`` (el mismo de ``detector_stand``)."""
-    import detector_stand
-
-    return detector_stand.IOU
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+if ruta_pt:
+    from ultralytics import YOLO                             # solo aquí: el procesador de la app no lo importa
+    m = YOLO(ruta_pt)
+    m.predict(imagenes[0], imgsz=det.size, conf=CONF, device="cpu", verbose=False)   # calentamiento
+    t_pt = [ms(lambda im: m.predict(im, imgsz=det.size, conf=CONF, device="cpu", verbose=False), img)
+            for _ in range(PASADAS) for img in imagenes]
+    print(f".pt con ultralytics (pre + modelo + NMS) {statistics.median(t_pt):6.1f}   ← compáralo con detectar()")

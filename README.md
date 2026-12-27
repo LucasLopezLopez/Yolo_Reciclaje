@@ -1,6 +1,6 @@
 # Reciclaje · detector del stand
 
-> **Estado a 27/12/2026: esqueleto de trabajo, todavía sin modelo ni dataset.** Este README ya tiene los doce apartados oficiales con las decisiones cerradas; lo marcado como `[PENDIENTE]` se completa al entrenar, integrar y evaluar (pasos 3 a 11). No entregar tal cual.
+> **Estado a 27/12/2026: app integrada, todavía sin dataset ni modelo propio.** La app de la feria (`app/`) es la copia del ejemplo común `mesa_fruta` (perfil ligero, operaciones 2, 3, 8 y 9) con el procesador del stand y el panel de contenedor ya enganchados; en `app/backend/assets/` falta el modelo entrenado `stand.onnx`. Lo marcado como `[PENDIENTE]` se completa al preparar los datos, entrenar y evaluar (pasos 3 a 11). No entregar tal cual.
 
 ## 1. Qué hace
 
@@ -33,16 +33,18 @@ Desde la raíz del repositorio:
 conda env create -f environment.yml
 conda activate dcsw-pry1
 
-# 2) Modelo base de YOLO26n para la operación 3 de la app (no se versiona: está en .gitignore)
-wget -O app/backend/assets/yolo26n.pt https://github.com/ultralytics/assets/releases/latest/download/yolo26n.pt
+# 2) Modelo base de YOLO26n para la operación 3 de la app (5,3 MB; no se versiona: está en .gitignore)
+curl -L -o app/backend/assets/yolo26n.pt https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt
+sha256sum app/backend/assets/yolo26n.pt     # debe empezar por 9b09cc8bf347 (en PowerShell: Get-FileHash -Algorithm SHA256 app\backend\assets\yolo26n.pt)
 
 # 3) Arrancar la app (perfil ligero)
 cd app
 docker compose -f docker-compose.lite.yml up --build -d
+curl -s http://localhost:8000/health        # "operations" debe incluir el 9
 # abrir http://localhost/  ·  parar:  docker compose -f docker-compose.lite.yml down
 ```
 
-- `[PENDIENTE: dejar la app (`app/`) completa a partir de `mesa_fruta`, con `docker-compose.lite.yml` y el frontend; hasta entonces el paso 3 no funciona]`.
+- **La app** es la copia del ejemplo común del módulo (`mesa_fruta`, perfil ligero): backend FastAPI + WebSocket, frontend servido por nginx y `docker-compose.lite.yml`. Operaciones disponibles: 2 (blur de caras), 3 (objetos con YOLO26n), 8 (grises) y 9 (stand). La operación 9 carga `app/backend/assets/stand.onnx`; mientras no se entrene, `[PENDIENTE: incluir app/backend/assets/stand.onnx]`.
 - Si el puerto 80 está ocupado: `FERIA_HTTP_PORT=8080 docker compose -f docker-compose.lite.yml up --build -d` y abrir `http://localhost:8080/`.
 - **Entrenar (Colab):** desde `datos/`, comprimir `dataset/` en `dataset.zip` (`python -m zipfile -c dataset.zip dataset/`), subir `notebooks/01_entrenamiento.ipynb` a Colab, activar GPU T4 y ejecutar las celdas en orden; la primera pide `dataset.zip`. Descargar `best.onnx` y copiarlo como `app/backend/assets/stand.onnx`.
 
@@ -57,7 +59,7 @@ docker compose -f docker-compose.lite.yml up --build -d
   ```
 
   escribe en la terminal una línea por imagen con las clases detectadas y la latencia mediana, y deja las cajas dibujadas en la carpeta de salida.
-- **Vídeo para la operación 9:** `python tools/hacer_video.py ../../datos/prueba/images /tmp/prueba.webm` genera un WebM con las fotos de la prueba (2 s cada una); `[PENDIENTE: incluir hacer_video.py desde mesa_fruta si no está]`.
+- **Vídeo para la operación 9:** `python tools/hacer_video.py ../../datos/prueba/images /tmp/prueba.webm` genera un WebM (VP8, 640 × 480, 15 FPS, 2 s por imagen) con las fotos de la prueba; en la app se elige con «Fitxer de vídeo…» en el selector de la cabecera.
 - **Vídeo de la entrega:** `[PENDIENTE: enlace en EnlaceAlVideo.txt; máximo 8 minutos, pantalla y voz]`.
 
 ## 5. El modelo
@@ -73,14 +75,26 @@ docker compose -f docker-compose.lite.yml up --build -d
 
 El procesador cumple el contrato de la app, `process(frame BGR) -> frame BGR` del mismo tamaño, y se engancha en los cinco sitios de la app:
 
-① `app/backend/main.py` (líneas 35 y 57): `from processors.detector_stand import DetectorStandProcessor` y atributo `detector_stand` en `AppState`.
-② `app/backend/main.py` (líneas 93 y 94): en `lifespan`, se crea `state.detector_stand = DetectorStandProcessor(...)` al arrancar.
-③ `app/backend/main.py` (líneas 268 y 269): en `process_frame`, `elif op == 9:` devuelve `state.detector_stand.process(frame)`.
-④ `app/backend/main.py` (línea 47): el `9` en `VALID_OPS = (2, 3, 8, 9) if LITE else ...`.
-⑤ `app/frontend/static/index.html` (93–97) y `app.js` (58): botón `data-op="9"` («Stand») y `9: "Stand"` en `OP_NAMES`.
+① `app/backend/main.py` (líneas 36 y 58): `from processors.detector_stand import DetectorStandProcessor` y atributo `detector_stand` en `AppState`.
+② `app/backend/main.py` (líneas 95 y 96): en `lifespan`, se crea `state.detector_stand = DetectorStandProcessor()` al arrancar.
+③ `app/backend/main.py` (líneas 270 a 273): en `process_frame`, `elif op == 9:` llama a `procesar_con_contenedores(frame)` (una sola inferencia; dibuja con `dibujar` y guarda los contenedores en `state.ultimos_contenedores`).
+④ `app/backend/main.py` (línea 48): el `9` en `VALID_OPS = (2, 3, 8, 9) if LITE else ...`.
+⑤ `app/frontend/static/index.html` (93–97) y `app.js` (60): botón `data-op="9"` («Stand») y `9: "Stand"` en `OP_NAMES`.
 
-- **Qué añade este proyecto al frontend (decisión 6.1 C):** el panel de la operación 9 muestra el contenedor recomendado (`botella`, `lata` y `bolsa` → amarillo; `caja` → azul). La regla está en `CONTENEDOR_POR_CLASE` y `DetectorStandProcessor.contenedores()` del procesador; `[PENDIENTE: enganchar el panel en index.html/app.js de mesa_fruta y documentar aquí las líneas exactas]`.
-- **Cómo llevarlo a otra copia de la app:** copiar `detector_stand.py` y `stand.onnx`, mantener los cinco sitios y reconstruir el contenedor.
+**Panel del stand (decisión 6.1 C):** la operación 9 muestra en el panel derecho los contenedores recomendados (`botella`, `lata` y `bolsa` → *Contenidor groc*; `caja` → *Contenidor blau*). Es un sexto sitio, marcado con `⑥`:
+
+| Sitio | Fichero | Qué se ha añadido |
+|---|---|---|
+| ⑥ regla | `app/backend/processors/detector_stand.py` | `CONTENEDOR_POR_CLASE`, `contenedor_de()`, `contenedores(detecciones)` y `procesar_con_contenedores(frame)` |
+| ⑥ backend | `app/backend/main.py` | `state.ultimos_contenedores` (59), rama de la operación 9 (270–273) y campo `"contenedores"` del mensaje del WebSocket (363–364) |
+| ⑥ frontend | `app/frontend/static/index.html` | panel `#containerPanel` / `#containerList` (136–142) |
+| ⑥ frontend | `app/frontend/static/app.js` | tabla `CONTENEDORES` (64–68), `syncOperationUI()` (90–91), `renderContenedores()` (95–122) y lectura de `data.contenedores` (398) |
+| ⑥ estilos | `app/frontend/static/style.css` | estilos `.container-panel`, `.container-chip`, `.container-dot` (líneas 317–337, bloque «Panel del stand») |
+
+El campo `contenedores` solo viaja en los mensajes de la operación 9 (`["amarillo"]`, `["azul"]`, `["amarillo", "azul"]` o `[]`); las demás operaciones y el contrato `process(frame) -> frame` no cambian.
+
+- **Comprobado el 27/12/2026 (sin el modelo real todavía):** con `docker compose -f docker-compose.lite.yml up --build -d`, `GET /health` devuelve `operations: [2, 3, 8, 9]` y, enviando una foto por el WebSocket, responden las operaciones 2, 3, 8 y 9; solo la 9 trae `contenedores`. Como el `stand.onnx` del stand aún no existe, la prueba se hizo con un ONNX temporal de ejemplo con las clases renombradas a `botella`, `lata` y `caja` (y con las clases de ejemplo, que dan `["desconocido"]`): la operación 9 devolvió `["amarillo", "azul"]` y dibujó las cajas. Ese ONNX temporal **no** está en el repositorio. Falta repetirlo con `app/backend/assets/stand.onnx` real.
+- **Cómo llevarlo a otra copia de la app:** copiar `detector_stand.py` y `stand.onnx`, mantener los cinco sitios y reconstruir el contenedor; el panel del stand es opcional fuera de este repositorio.
 
 ## 7. Parámetros
 
@@ -105,7 +119,7 @@ cd app/backend/processors
 python -m pdoc --docformat google detector_stand -o ../../../docs/api
 ```
 
-`[PENDIENTE: generar docs/api/detector_stand.html con la versión final del procesador]`.
+Generado el 27/12/2026 con la versión actual del procesador (`docs/api/{detector_stand.html,index.html,search.js}`); si se cambia `detector_stand.py`, hay que regenerarlo con el comando de arriba antes de entregar.
 
 ## 10. Decisiones
 
@@ -116,7 +130,7 @@ python -m pdoc --docformat google detector_stand -o ../../../docs/api
 ## 11. Versiones
 
 - **Versión que se entrega:** etiqueta anotada `v1.0` (`git tag -a v1.0 -m "Entrega Proyecto 1 · stand Reciclaje"` y `git push origin v1.0`; las etiquetas no se suben con el `push` normal).
-- **Remoto:** `origin` → `https://github.com/LucasLopezLopez/mi-stand` `[PENDIENTE: crear el repositorio en GitHub y subir]`.
+- **Remoto:** `origin` → `https://github.com/LucasLopezLopez/Yolo_Reciclaje` `[PENDIENTE: crear el repositorio en GitHub y subir]`.
 - **Historia:** `Desarrollo de componentes software para sistemas de aprendizaje automático · Curso de especialización en Aprendizaje automático: gestión de datos y entrenamiento · IES Simarro · 2026-2027`.
 
 ## 12. Uso de IA
