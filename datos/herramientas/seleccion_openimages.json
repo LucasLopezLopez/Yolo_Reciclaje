@@ -1,0 +1,3802 @@
+{
+  "descripcion": "Seleccion revisada a mano de Open Images V7 (split train) para el stand Reciclaje",
+  "fuente": "Open Images V7 - https://storage.googleapis.com/openimages/web/index.html",
+  "bucket_descarga": "https://open-images-dataset.s3.amazonaws.com",
+  "semilla": 0,
+  "fecha_revision": "2026-12-28",
+  "criterios_revision": "Revision visual con hojas de contacto propias; se descartaron personas/cuerpos, vidrio/conservas/aerosoles/madera/plastico, dibujos/juguetes/anuncios, objetos fuera de definicion, cajas mal puestas o recortadas y escenas con piezas sin anotar.",
+  "imagenes": [
+    {
+      "id": "7b5a16a72d26f4f9",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S01",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.281875,
+          "xmax": 0.909375,
+          "ymin": 0.044167,
+          "ymax": 0.96
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/9/8040/8071716821_f659d0f7eb_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/dullhunk/8071716821",
+      "autor": "Duncan Hull",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Plant Bottle™ made with up to 22.5% plant based and 25% recycled plastic, used by The Coca Cola Company"
+    },
+    {
+      "id": "07a384c185170463",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S10",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.421875,
+          "xmax": 0.9525,
+          "ymin": 0.219512,
+          "ymax": 0.944653
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/5024/5569581811_c0931e0d00_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/span112/5569581811",
+      "autor": "Jinx!",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Day 86- The Water Bottle"
+    },
+    {
+      "id": "66c1755b3fbc0692",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S100",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.091089,
+          "xmax": 0.869307,
+          "ymin": 0.01048,
+          "ymax": 0.990393
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/3/3336695_8150373fec_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/collingrady/3336695",
+      "autor": "Collin Grady",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Fanta Lychee"
+    },
+    {
+      "id": "18c9519410af9b80",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S106",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.665625,
+          "xmax": 0.883333,
+          "ymin": 0.077778,
+          "ymax": 0.883333
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/3919/14891877162_86c17ddf35_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/scobleizer/14891877162",
+      "autor": "Robert Scoble",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Enjoying the sunset! With my Hintwater"
+    },
+    {
+      "id": "044d4e8762f2c8bc",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S107",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.327273,
+          "xmax": 0.666667,
+          "ymin": 0.145455,
+          "ymax": 0.977778
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/1/67/209945471_d093f34ffe_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/ipjmike/209945471",
+      "autor": "Michael Rehfeldt",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Diet CokaCola Bottle 3"
+    },
+    {
+      "id": "1392fbaa6efe7aff",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S13",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.29875,
+          "xmax": 0.921875,
+          "ymin": 0.079131,
+          "ymax": 0.999224
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/9/8175/7985698964_66f4884215_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/calliope/7985698964",
+      "autor": "liz west",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "water bottle"
+    },
+    {
+      "id": "01974aeb05de615f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S14",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.268056,
+          "xmax": 0.656944,
+          "ymin": 0.070833,
+          "ymax": 0.948958
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/7/6069/6071077055_d22827903a_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/raver_mikey/6071077055",
+      "autor": "Mikey",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "A boring pic of a bottle of water (Day 310 of 365)"
+    },
+    {
+      "id": "ecfc26350efc0aab",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S17",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.29375,
+          "xmax": 0.77,
+          "ymin": 0.085,
+          "ymax": 0.825
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/1/227/492439896_cb03e3503f_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/thegoldencalf/492439896",
+      "autor": "T.Young",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "The cool kids bottled water"
+    },
+    {
+      "id": "5a9eac4682d0b21e",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S18",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.264375,
+          "xmax": 0.74125,
+          "ymin": 0.072797,
+          "ymax": 0.87484
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/5/4034/4332092657_958690f828_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/creative_tools/4332092657",
+      "autor": "Creative Tools",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "CreativeTools.se - PackshotCreator - Water bottle"
+    },
+    {
+      "id": "a6ec480a898f0489",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S20",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.065625,
+          "xmax": 0.340625,
+          "ymin": 0.0175,
+          "ymax": 0.848333
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/6/5579/15209014461_442dd956bd_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/markdoliner/15209014461",
+      "autor": "Mark Doliner",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "A water bottle"
+    },
+    {
+      "id": "1deb44552e124370",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S21",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.052288,
+          "xmax": 0.393791,
+          "ymin": 0.071895,
+          "ymax": 0.861111
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/8184/8448751859_c8176c7566_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/angryjuliemonday/8448751859",
+      "autor": "AngryJulieMonday",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Excuse me while I feast on Vitamin Water and Conversation Hearts as I dive into the piles of paperwork while working tonight."
+    },
+    {
+      "id": "00c4b4691adeed37",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S23",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.15625,
+          "xmax": 0.459375,
+          "ymin": 0.0,
+          "ymax": 0.999167
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/3264/2636024493_af3fa1a053_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/icanchangethisright/2636024493",
+      "autor": "Bradley Gordon",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "coca cola"
+    },
+    {
+      "id": "039c0685a7bd08d7",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S26",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.3275,
+          "xmax": 0.57625,
+          "ymin": 0.416667,
+          "ymax": 0.8275
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/1355/5102673132_4ec94dd68e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/senderweb/5102673132",
+      "autor": "Kai Sender",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Plastic Beach near Hirtshals"
+    },
+    {
+      "id": "02352c9c5a13aa94",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S28",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.158333,
+          "xmax": 0.602083,
+          "ymin": 0.0,
+          "ymax": 0.853125
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/1357/1360548704_f81f736a5d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/robertnelson/1360548704",
+      "autor": "Robert Nelson",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Morning drink, after the coffee and orange juice that is."
+    },
+    {
+      "id": "dae83b12b37da2b2",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S32",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.376667,
+          "xmax": 0.695833,
+          "ymin": 0.214375,
+          "ymax": 0.95375
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/8734/17156181755_7e827bc389_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/tamaranai/17156181755",
+      "autor": "Usodesita",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Coca Cola Life"
+    },
+    {
+      "id": "522f03417c75f9f9",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S43",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.286256,
+          "xmax": 0.706161,
+          "ymin": 0.084544,
+          "ymax": 0.893659
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/8/7366/9354796395_d35098875d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/99012508@N06/9354796395",
+      "autor": "Reciclado Creativo",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "plastic bottles recycled, repurposed, upcycled. Botellas de plástico recicladas, reutilizadas (56)"
+    },
+    {
+      "id": "771781f78d98f0a1",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S46",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.473333,
+          "xmax": 0.862222,
+          "ymin": 0.043333,
+          "ymax": 0.851667
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/3669/9233558859_592f9ce893_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gloriamunty/9233558859",
+      "autor": "Pseph",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "maloma mix and club soda"
+    },
+    {
+      "id": "5b4e72965aa328a8",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S51",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.269531,
+          "xmax": 0.821615,
+          "ymin": 0.016602,
+          "ymax": 0.970703
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/6/5048/5234523264_0ae8e03414_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rumpleteaser/5234523264",
+      "autor": "rumpleteaser",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Curry Lamine Soda"
+    },
+    {
+      "id": "a7ea135bbc5c20ec",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S58",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.455,
+          "xmax": 0.830833,
+          "ymin": 0.03375,
+          "ymax": 0.999375
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/1/24/61891970_c566700f37_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/kengz/61891970",
+      "autor": "Keng Susumpow",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "PEPSI Swist"
+    },
+    {
+      "id": "5d4ad6bebeb9e0ce",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S66",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.261438,
+          "xmax": 0.652661,
+          "ymin": 0.128125,
+          "ymax": 0.94375
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/2/1030/644901310_80edacbc8a_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/brimelow/644901310",
+      "autor": "Lee Brimelow",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Big Pepsi &quot;Light&quot;"
+    },
+    {
+      "id": "40475cce0a2ff285",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S67",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.046667,
+          "xmax": 0.573333,
+          "ymin": 0.018125,
+          "ymax": 0.936875
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/7296/12792424973_d29c365cc9_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/12792424973",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Pepsi"
+    },
+    {
+      "id": "ab108a14fcd0862d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S71",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.341689,
+          "xmax": 0.753298,
+          "ymin": 0.212661,
+          "ymax": 0.999011
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/6/5253/5496039827_eed1c1bd20_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/alinasofia/5496039827",
+      "autor": "Alina Sofia",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Arabic Coke"
+    },
+    {
+      "id": "2e36d0a5962edae1",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S72",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.243108,
+          "xmax": 0.576441,
+          "ymin": 0.144375,
+          "ymax": 0.925
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/5/10289041_08cb099d8f_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jupiter_jazz/10289041",
+      "autor": "Randy Scribner Jr.",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "coke_2"
+    },
+    {
+      "id": "22e1f9f53cbe0b1f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S78",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.27,
+          "xmax": 0.890833,
+          "ymin": 0.0025,
+          "ymax": 0.965
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/3/2675/3757790162_1e019f45c4_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/kalleboo/3757790162",
+      "autor": "Karl Baron",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Pepsi Shiso"
+    },
+    {
+      "id": "23b5510e7f2fde45",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S79",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.315359,
+          "xmax": 0.686275,
+          "ymin": 0.0,
+          "ymax": 0.998366
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/8221/8311797659_5faa15289a_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/twilight_taggers/8311797659",
+      "autor": "Twilight  Taggers",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "#yum #lipton #liptonicetea #limitededition #pinacolada"
+    },
+    {
+      "id": "1a94c35c0d898b1b",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S82",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.235833,
+          "xmax": 0.8075,
+          "ymin": 0.023125,
+          "ymax": 0.928125
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/8/7029/6622838317_e651b6bd46_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/kalleboo/6622838317",
+      "autor": "Karl Baron",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Fanta Japanese Apples"
+    },
+    {
+      "id": "4cebf3ff34194da4",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S87",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.24125,
+          "xmax": 0.61,
+          "ymin": 0.041591,
+          "ymax": 1.0
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/2429/3856526043_8ff70b4309_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sriramtallapragada/3856526043",
+      "autor": "Tallapragada",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "evian"
+    },
+    {
+      "id": "2d73a69fa8177dd6",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S92",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.000625,
+          "xmax": 0.2575,
+          "ymin": 0.225,
+          "ymax": 0.999167
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/8/6947632_d632db0f39_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rainrannu/6947632",
+      "autor": "Rain Rannu",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Pepsi ja lained"
+    },
+    {
+      "id": "7e4b0e5bf25c1b27",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-S98",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.321637,
+          "xmax": 0.6533,
+          "ymin": 0.093125,
+          "ymax": 0.97
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/7/10289040_eb5d314c96_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jupiter_jazz/10289040",
+      "autor": "Randy Scribner Jr.",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "coke_1"
+    },
+    {
+      "id": "c24c8aeb7d7966bb",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "B-P13",
+      "clase": "botella",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.173333,
+          "xmax": 0.510833,
+          "ymin": 0.0525,
+          "ymax": 0.828125
+        },
+        {
+          "clase": "botella",
+          "xmin": 0.515,
+          "xmax": 0.8525,
+          "ymin": 0.035625,
+          "ymax": 0.81625
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/4/3539/3649507538_dbc7a816ae_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/paul_irish/3649507538",
+      "autor": "Paul Irish",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Mango juice heaven"
+    },
+    {
+      "id": "f45df007c8ef7f96",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-P02",
+      "clase": "botella",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.526367,
+          "xmax": 0.744141,
+          "ymin": 0.048316,
+          "ymax": 0.819912
+        },
+        {
+          "clase": "botella",
+          "xmin": 0.271484,
+          "xmax": 0.478516,
+          "ymin": 0.087848,
+          "ymax": 0.808199
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/4120/4818299373_3027b5d87e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sskennel/4818299373",
+      "autor": "Roger H. Goun",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Water bottles"
+    },
+    {
+      "id": "b6c47ee7b2edf1af",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "BD-P30",
+      "clase": "botella",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.025,
+          "xmax": 0.534375,
+          "ymin": 0.0,
+          "ymax": 0.999224
+        },
+        {
+          "clase": "botella",
+          "xmin": 0.53625,
+          "xmax": 0.995625,
+          "ymin": 0.0,
+          "ymax": 0.999224
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/6/5539/12766723553_e188776120_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jeepersmedia/12766723553",
+      "autor": "Mike Mozart",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Mtn Dew NEW 1.5 Liter Size"
+    },
+    {
+      "id": "d1543534e1385a9d",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S02",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.3675,
+          "xmax": 0.61,
+          "ymin": 0.3475,
+          "ymax": 0.725
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/6/5263/5614823759_989407c9fb_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mixevent/5614823759",
+      "autor": "MIXEvent",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Silverlight water bottle at MIX11"
+    },
+    {
+      "id": "34f6c1df3b7b8475",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S102",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.17625,
+          "xmax": 0.379375,
+          "ymin": 0.086667,
+          "ymax": 0.973333
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/4109/5604429125_8428cecee8_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/calgaryreviews/5604429125",
+      "autor": "Calgary Reviews",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Paldo Aloe Vera Drink"
+    },
+    {
+      "id": "cda712f7e77fdde8",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S24",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.604375,
+          "xmax": 0.78875,
+          "ymin": 0.028143,
+          "ymax": 0.977486
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/8/7212/7248710640_1efcbba25c_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/justusbluemer/7248710640",
+      "autor": "Justus Blümer",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "1,5 Liter Flasche Wasser (Volvic)"
+    },
+    {
+      "id": "6f8000831218732b",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S25",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.460443,
+          "xmax": 0.599684,
+          "ymin": 0.071023,
+          "ymax": 0.866477
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/8/7226/7249746908_984e426c73_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mobilephotosheidenstrom/7249746908/",
+      "autor": "Bjørn Heidenstrøm",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "And Romania have home made Coca Cola that makes paddling easy #superwine"
+    },
+    {
+      "id": "c3d0eace40142613",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S48",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.375,
+          "xmax": 0.781667,
+          "ymin": 0.0,
+          "ymax": 0.87125
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/4061/4296425979_8aeef24485_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/stevenagata/4296425979/",
+      "autor": "Steve Nagata",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Suntory Chocolate Sparkling Soda"
+    },
+    {
+      "id": "6181721c84c0b934",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S61",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.243125,
+          "xmax": 0.456875,
+          "ymin": 0.102927,
+          "ymax": 0.806421
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/5305/5839205741_299e78edd5_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/nathankpeck/5839205741",
+      "autor": "Nathan Peck",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Mountain Dew"
+    },
+    {
+      "id": "13f48c39f7b356ce",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-S88",
+      "clase": "botella",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.60625,
+          "xmax": 0.809375,
+          "ymin": 0.025328,
+          "ymax": 0.685741
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/7/6121/6010273377_0b6760a6dd_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/ozmafan/6010273377",
+      "autor": "Chelsea Nesvig",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "banana/nutella crepe & coke"
+    },
+    {
+      "id": "82751880156baa3d",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "BD-P08",
+      "clase": "botella",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "botella",
+          "xmin": 0.2425,
+          "xmax": 0.5025,
+          "ymin": 0.07125,
+          "ymax": 0.810625
+        },
+        {
+          "clase": "botella",
+          "xmin": 0.498333,
+          "xmax": 0.766667,
+          "ymin": 0.03875,
+          "ymax": 0.823125
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/6/5118/14252269097_81de738ae7_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/j_regan/14252269097",
+      "autor": "regan76",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Fanta on the porch (#2256)"
+    },
+    {
+      "id": "49ac5e1e090dcde2",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S01",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.520638,
+          "xmax": 0.924015,
+          "ymin": 0.4325,
+          "ymax": 0.9275
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/4031/4258884954_d56d6390db_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/yto/4258884954",
+      "autor": "Tatsuo Yamashita",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "サッポロクラシック"
+    },
+    {
+      "id": "8e29412ee7e6bc4d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S02",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.495625,
+          "xmax": 0.901875,
+          "ymin": 0.337711,
+          "ymax": 0.830206
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/9/8495/8335332848_229c9cbc19_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lejanny/8335332848",
+      "autor": "CJ Le",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_7004"
+    },
+    {
+      "id": "c5a5e588c18ce010",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S03",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.10759,
+          "xmax": 0.46372,
+          "ymin": 0.355,
+          "ymax": 0.856875
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/8646/16053842011_c998c407d1_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/yto/16053842011",
+      "autor": "Tatsuo Yamashita",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "東京Waiwaiピクニック（ヤッホーブルーイング）"
+    },
+    {
+      "id": "f986a6f0df077fa3",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S04",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.285,
+          "xmax": 0.77,
+          "ymin": 0.16625,
+          "ymax": 0.81
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/8181/8062644045_aabbd56a17_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mariagarhu/8062644045",
+      "autor": "María García Huertas",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Coca.cola"
+    },
+    {
+      "id": "e7ef20edd4660f8a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S05",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.25,
+          "xmax": 0.799167,
+          "ymin": 0.13875,
+          "ymax": 0.905625
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/5/4064/4715184706_4d69b620e9_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/apasciuto/4715184706",
+      "autor": "apasciuto",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "obligatory pbr shot"
+    },
+    {
+      "id": "54a6c4d8fb8cac56",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S07",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.267211,
+          "xmax": 0.742124,
+          "ymin": 0.079687,
+          "ymax": 0.928125
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/2289/1779692387_173bc6917d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/baltimike/1779692387",
+      "autor": "Mike K",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Chelada"
+    },
+    {
+      "id": "082c76aca87e303f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S08",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.241667,
+          "xmax": 0.7425,
+          "ymin": 0.074375,
+          "ymax": 0.94125
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/4/3019/3060444483_c9a20cdd83_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mdid/3060444483",
+      "autor": "David Pursehouse",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Georgia Triple Star Premium"
+    },
+    {
+      "id": "17f681daacb62f09",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S09",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.0,
+          "xmax": 0.493464,
+          "ymin": 0.047386,
+          "ymax": 0.996732
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/9/8542/8956412043_f7fb1aeeac_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/janitors/8956412043",
+      "autor": "Kārlis Dambrāns",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Kola ventilatoram"
+    },
+    {
+      "id": "55f5fb8a9487b850",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S10",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.189139,
+          "xmax": 0.810861,
+          "ymin": 0.098125,
+          "ymax": 0.895625
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/3335/3418600918_9716691d60_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/shht/3418600918",
+      "autor": "Miquel C.",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "BUDWEISER"
+    },
+    {
+      "id": "d7c0a6f1f977e3c0",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S11",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.256,
+          "xmax": 0.744,
+          "ymin": 0.19943,
+          "ymax": 0.811966
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/5045/5345895104_aafd65760e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/58145950@N03/5345895104",
+      "autor": "Xibeca_Damm_fotos",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "cerveza Xibeca"
+    },
+    {
+      "id": "aaa9d438370d008f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S14",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.55125,
+          "xmax": 0.961875,
+          "ymin": 0.030833,
+          "ymax": 0.699167
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/8/7123/7425623448_755bd40376_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mujitra/7425623448",
+      "autor": "MIKI Yoshihito",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "CLASSIC."
+    },
+    {
+      "id": "e06b6340c2d9ee42",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S16",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.3054,
+          "xmax": 0.672253,
+          "ymin": 0.239375,
+          "ymax": 0.865
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/147/369502309_2eed6fc042_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/hyku/369502309",
+      "autor": "Josh Hallett",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Blog Savannah Reception & Dinner - Guiness"
+    },
+    {
+      "id": "7493b0390198bcb9",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S22",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.545625,
+          "xmax": 0.82375,
+          "ymin": 0.034444,
+          "ymax": 0.988889
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/9/8299/7757074712_8e58130636_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mdid/7757074712",
+      "autor": "David Pursehouse",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Kirin ICE+BEER"
+    },
+    {
+      "id": "3fe980edb250d430",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S25",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.248333,
+          "xmax": 0.730833,
+          "ymin": 0.141875,
+          "ymax": 0.89875
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/8622/15577647164_12484263fc_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rusty_clark/15577647164",
+      "autor": "Rusty Clark - On the Air M-F 8am-noon",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Ritz Soda"
+    },
+    {
+      "id": "3b9e2d6714d97547",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S28",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.186667,
+          "xmax": 0.7675,
+          "ymin": 0.051875,
+          "ymax": 0.9275
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/4076/5396841244_d4f443bdd9_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/dno1967b/5396841244",
+      "autor": "Daniel Oines",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Caffeine free Pepsi can"
+    },
+    {
+      "id": "b3bbf7d7df7836c3",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S31",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.66,
+          "xmax": 0.885,
+          "ymin": 0.098333,
+          "ymax": 0.591667
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/2913/14004272801_fc79bc0d41_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/14004272801",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Pepsi"
+    },
+    {
+      "id": "28db0ce029717b45",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S32",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.2525,
+          "xmax": 0.715,
+          "ymin": 0.221875,
+          "ymax": 0.9275
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/7479/16199233122_ed86a4b3f1_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rusty_clark/16199233122",
+      "autor": "Rusty Clark - On the Air M-F 8am-noon",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Faygo Soda"
+    },
+    {
+      "id": "90b53d02d075cbd2",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S36",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.292484,
+          "xmax": 0.684641,
+          "ymin": 0.075163,
+          "ymax": 0.99183
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/7570/15425355514_13baf614c8_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lachlanhardy/15425355514",
+      "autor": "Lachlan Hardy",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Toasting my last evening as a resident of Sydney with @sixpointbrewery because Brooklyn."
+    },
+    {
+      "id": "15a4cb3f47daf270",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S40",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.22,
+          "xmax": 0.518125,
+          "ymin": 0.26,
+          "ymax": 0.961667
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/97/247620210_14eebf4ddb_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/eoinlane/247620210",
+      "autor": "Jelly Dude",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "The view"
+    },
+    {
+      "id": "54b91a65ead0ffdb",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S42",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.641875,
+          "xmax": 0.82625,
+          "ymin": 0.47561,
+          "ymax": 0.974672
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/4/3212/2848623132_2ab73f01b3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/epicfireworks/2848623132",
+      "autor": "Epic Fireworks",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "EpicFireworks - Sovereign"
+    },
+    {
+      "id": "5d323206e1beaee4",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S43",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.69625,
+          "xmax": 0.969375,
+          "ymin": 0.268333,
+          "ymax": 0.905833
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/4082/4937202153_898725db92_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/epicfireworks/4937202153",
+      "autor": "Epic Fireworks",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Epic Fireworks - Iron Man"
+    },
+    {
+      "id": "626fa707a6b30735",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S44",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.264167,
+          "xmax": 0.7675,
+          "ymin": 0.06,
+          "ymax": 0.956875
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/3643/3580759787_a3718405a2_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mdid/3580759787",
+      "autor": "David Pursehouse",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Georgia Zeitaku Espresso"
+    },
+    {
+      "id": "4b0b79fa59c1d9ed",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S45",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.198333,
+          "xmax": 0.751667,
+          "ymin": 0.031875,
+          "ymax": 0.961875
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/4/3243/2864583205_3e0320f548_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mdid/2864583205",
+      "autor": "David Pursehouse",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Wonda After Shot"
+    },
+    {
+      "id": "fa2ea3abe9112927",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S47",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.35375,
+          "xmax": 0.66,
+          "ymin": 0.056022,
+          "ymax": 0.936508
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/2565/4002324674_a1e4bf3e8c_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/paj/4002324674",
+      "autor": "Paul Jerry",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Sorry... what exactly is in this can again?"
+    },
+    {
+      "id": "053b23b28786c9ab",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S51",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.36,
+          "xmax": 0.693125,
+          "ymin": 0.0725,
+          "ymax": 0.875
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/4/3277/2461664934_b9ba82f9a4_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/fguy/2461664934",
+      "autor": "Taehoon Kang",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "칭따오 맥주"
+    },
+    {
+      "id": "1e795ff3f16ab1b8",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S53",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.13125,
+          "xmax": 0.685417,
+          "ymin": 0.059375,
+          "ymax": 0.795313
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/5/4049/4369202311_d587ebbac2_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/timmysanfran/4369202311",
+      "autor": "timmysanfran",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Mountain Dew Throwback is waaaaay better than Crab Juice."
+    },
+    {
+      "id": "19e94f5b861ed556",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S55",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.12,
+          "xmax": 0.886667,
+          "ymin": 0.023333,
+          "ymax": 0.976667
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/6135/5961007012_ef3e5ef115_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/craftcans/5961007012",
+      "autor": "Russ Phillips",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Cornerstone IPA"
+    },
+    {
+      "id": "435886291669c5c9",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S58",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.226875,
+          "xmax": 0.5725,
+          "ymin": 0.059167,
+          "ymax": 0.875833
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/2/1103/525171929_f6a317c385_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jamescridland/525171929",
+      "autor": "James Cridland",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Ringnes pilsner"
+    },
+    {
+      "id": "59fd1b1c640d3520",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-S59",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.265833,
+          "xmax": 0.783333,
+          "ymin": 0.11125,
+          "ymax": 0.783125
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/4134/4787221534_e92053c717_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/47967705@N02/4787221534",
+      "autor": "Chapuisat",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Latas de Coca Cola - Mundial Sudáfrica 2010 - Uruguay"
+    },
+    {
+      "id": "b1068dae746d7c3d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-P08",
+      "clase": "lata",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.16625,
+          "xmax": 0.49625,
+          "ymin": 0.06379,
+          "ymax": 0.909006
+        },
+        {
+          "clase": "lata",
+          "xmin": 0.496875,
+          "xmax": 0.806875,
+          "ymin": 0.051595,
+          "ymax": 0.914634
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/6/5583/15278745861_9c904d30cc_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jitbag/15278745861",
+      "autor": "jit bag",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_9754"
+    },
+    {
+      "id": "1ac96a32300f4ef5",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-P10",
+      "clase": "lata",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.085682,
+          "xmax": 0.448703,
+          "ymin": 0.15332,
+          "ymax": 0.955078
+        },
+        {
+          "clase": "lata",
+          "xmin": 0.582864,
+          "xmax": 0.921082,
+          "ymin": 0.083984,
+          "ymax": 0.964844
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/4024/4519743655_8191b4aa4f_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/marshillonline/4519743655",
+      "autor": "marshillonline",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Redbull: Ride the buzz until you crash, and then repeat"
+    },
+    {
+      "id": "7e2e4c62f0712d78",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "L-P13",
+      "clase": "lata",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.18625,
+          "xmax": 0.486875,
+          "ymin": 0.130912,
+          "ymax": 0.826858
+        },
+        {
+          "clase": "lata",
+          "xmin": 0.535625,
+          "xmax": 0.84,
+          "ymin": 0.10473,
+          "ymax": 0.814189
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/6/5566/14664519110_8900b4f47d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jamescridland/14664519110",
+      "autor": "James Cridland",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Which has the most sugar?"
+    },
+    {
+      "id": "4867a2859e6307f1",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S12",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.529412,
+          "xmax": 0.845709,
+          "ymin": 0.143271,
+          "ymax": 0.979739
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/7081/7349610638_8807649bb7_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/dgbury/7349610638",
+      "autor": "DAVID BURILLO",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bocadillo jamón y Coca-Cola"
+    },
+    {
+      "id": "69ecb32b671c8226",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S13",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.39875,
+          "xmax": 0.58625,
+          "ymin": 0.216667,
+          "ymax": 0.776667
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/5091/5415803011_69cf8dba13_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/magnusbrath/5415803011",
+      "autor": "Magnus Bråth",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Imperial"
+    },
+    {
+      "id": "d9b26a6266b2e162",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S23",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.574375,
+          "xmax": 0.766875,
+          "ymin": 0.280833,
+          "ymax": 0.721667
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/5490/11341640256_393f88d3c7_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/isfullofcrap/11341640256",
+      "autor": "Laurence Simon (Crap Mariner)",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Invocation"
+    },
+    {
+      "id": "fdf0678d847b1b12",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S24",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.18,
+          "xmax": 0.649167,
+          "ymin": 0.11,
+          "ymax": 0.79125
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/35/102436082_eaf056d74f_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/tostie14/102436082",
+      "autor": "Kevin Tostado",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Pabst 1"
+    },
+    {
+      "id": "4a9b745bdab62c50",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S26",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.319167,
+          "xmax": 0.909167,
+          "ymin": 0.038125,
+          "ymax": 0.9125
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/3804/9295856673_d33ca02ff4_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/adambarhan/9295856673",
+      "autor": "Adam Barhan",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Denali Brewing Co. Twister Creek IPA"
+    },
+    {
+      "id": "07641e1c716c84b0",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S35",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.230277,
+          "xmax": 0.851812,
+          "ymin": 0.0504,
+          "ymax": 0.9848
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/2474/3549972877_f9f9b53cf3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/33755808@N08/3549972877",
+      "autor": "yaybiscuits123",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Soda Can Angle 1"
+    },
+    {
+      "id": "00e360e8f61625bd",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-S57",
+      "clase": "lata",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.218574,
+          "xmax": 0.803002,
+          "ymin": 0.0975,
+          "ymax": 0.84875
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/8/7501/15475934703_8d1a38ce56_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gavinmusic/15475934703",
+      "autor": "Gavin St. Ours",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_6620.jpg"
+    },
+    {
+      "id": "2112f4f6050c6219",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "L-P04",
+      "clase": "lata",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "lata",
+          "xmin": 0.19375,
+          "xmax": 0.468125,
+          "ymin": 0.103885,
+          "ymax": 0.834459
+        },
+        {
+          "clase": "lata",
+          "xmin": 0.586875,
+          "xmax": 0.900625,
+          "ymin": 0.102196,
+          "ymax": 0.903716
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/9/8564/16095948444_e03202aedd_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/falsepositives/16095948444",
+      "autor": "Ian Irving",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Coffee in a can from Konbiniya"
+    },
+    {
+      "id": "1449efe4b425d098",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S03",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.05625,
+          "xmax": 0.5575,
+          "ymin": 0.296667,
+          "ymax": 0.880833
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/8/7560/16178420351_a773c6ef73_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/midnightcomm/16178420351",
+      "autor": "midnightcomm",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Target Trash"
+    },
+    {
+      "id": "1beff3b2c1ed864c",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S05",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.191875,
+          "xmax": 0.564375,
+          "ymin": 0.31,
+          "ymax": 0.690833
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/3/2183/1636321981_c1b1471a78_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/daquellamanera/1636321981",
+      "autor": "Daniel Lobo",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Graffiti"
+    },
+    {
+      "id": "9ccc20b27ae7df36",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S08",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.044375,
+          "xmax": 0.67375,
+          "ymin": 0.19888,
+          "ymax": 0.745098
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/2238/4026679544_139d083fef_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/keyrel/4026679544",
+      "autor": "keyrel",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "¿RECICLAJE?"
+    },
+    {
+      "id": "5a078df8c7784a78",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S10",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.081875,
+          "xmax": 0.668125,
+          "ymin": 0.186025,
+          "ymax": 0.952786
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/9/8450/7911867472_662d202840_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/yourbartender/7911867472",
+      "autor": "Tomi Knuutila",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Untitled"
+    },
+    {
+      "id": "cc130c5230892338",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S13",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.069418,
+          "xmax": 0.856473,
+          "ymin": 0.260625,
+          "ymax": 0.705
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/6/5333/8956044857_d83f90f931_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/oerafrica/8956044857",
+      "autor": "OER Africa",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "India-286.jpg"
+    },
+    {
+      "id": "0f857a81451c0c99",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S14",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.30125,
+          "xmax": 0.8125,
+          "ymin": 0.075047,
+          "ymax": 0.948405
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/4/3781/9066026479_b599d2faec_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/9066026479",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bolsas"
+    },
+    {
+      "id": "372d89200e0d0251",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S15",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.155556,
+          "xmax": 0.825926,
+          "ymin": 0.08642,
+          "ymax": 0.866667
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/2780/4403532296_d5f6864bc4_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lovemaegan/4403532296",
+      "autor": "Maegan Tintari",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "package"
+    },
+    {
+      "id": "c25c0f5a3592cd4f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S17",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.2825,
+          "xmax": 0.680833,
+          "ymin": 0.264375,
+          "ymax": 0.75125
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/4/3128/5721169267_6f075b9548_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/santea/5721169267",
+      "autor": "Alexander Lyubavin",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Пакет"
+    },
+    {
+      "id": "8cdf9b78f807fe23",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S20",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.228477,
+          "xmax": 0.764901,
+          "ymin": 0.05298,
+          "ymax": 0.931567
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/3873/15026033058_e010ecd742_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/grocerymaniaagain/15026033058",
+      "autor": "Vintage Canadian Supermarkets and Discount Stores",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Steinberg's plastic bag for the 80s"
+    },
+    {
+      "id": "089b1550d7b264b5",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S21",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.203333,
+          "xmax": 0.886667,
+          "ymin": 0.185,
+          "ymax": 0.9125
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/5506/12202503054_e601fa92a6_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/12202503054",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Rebajas"
+    },
+    {
+      "id": "cac392907792d074",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S26",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.106312,
+          "xmax": 0.392027,
+          "ymin": 0.75875,
+          "ymax": 0.989375
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/2261/2490706527_42ee6a7aea_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/20179579@N00/2490706527",
+      "autor": "Michel Ngilen",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Basement set 06"
+    },
+    {
+      "id": "24107f46fce599fa",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S28",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.255625,
+          "xmax": 0.538125,
+          "ymin": 0.096667,
+          "ymax": 0.589167
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/4/3206/2917026507_345ec0d972_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sashafatcat/2917026507",
+      "autor": "Paul Joseph",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "tv garbage can"
+    },
+    {
+      "id": "010e5642fc0b392f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S34",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.499375,
+          "xmax": 0.999375,
+          "ymin": 0.1275,
+          "ymax": 0.904167
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/5/4131/5019745428_12aceb84aa_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/kirbyurner/5019745428",
+      "autor": "thekirbster",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Quakers Donate"
+    },
+    {
+      "id": "bd964b0de5dd192b",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S37",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.106004,
+          "xmax": 0.741088,
+          "ymin": 0.1875,
+          "ymax": 0.813125
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/3/2909/14582533036_215b8fbf85_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/14582533036",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bolsa"
+    },
+    {
+      "id": "32045bd39205d0ea",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S42",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0525,
+          "xmax": 0.834167,
+          "ymin": 0.014375,
+          "ymax": 0.86
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/6/5323/17426086383_d11a9c5164_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/stella12/17426086383",
+      "autor": "Deb Nystrom",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bread & Welcome at Trinity ELCA Lutheran"
+    },
+    {
+      "id": "53b904fc36428ad9",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S48",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0,
+          "xmax": 0.785,
+          "ymin": 0.068933,
+          "ymax": 0.922568
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/6/5521/11050811024_a95017e21c_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/slgc/11050811024/",
+      "autor": "slgckgc",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Fresh Turkey from the Lee Turkey Farm"
+    },
+    {
+      "id": "ff58508650906267",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S52",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.106771,
+          "xmax": 0.721354,
+          "ymin": 0.09375,
+          "ymax": 0.873047
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/6144/6020344132_9c8e224ce7_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/eastercat/6020344132",
+      "autor": "Esther",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "iem and plane adapter"
+    },
+    {
+      "id": "05a529c287c9ca21",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S53",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.18125,
+          "xmax": 0.754687,
+          "ymin": 0.196875,
+          "ymax": 0.810938
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/3811/10874692093_ed0039e25a_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/paulaltobelli/10874692093",
+      "autor": "Paul Altobelli",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "The new phone book is here!  The new phone book us here! #hibu #MadeForBusiness #Yellowbook"
+    },
+    {
+      "id": "000610ca2148a5ec",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S55",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.163227,
+          "xmax": 0.811445,
+          "ymin": 0.051875,
+          "ymax": 0.936875
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/9/8344/8227204640_4d85ed539b_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/gonmi/8227204640",
+      "autor": "Nacho",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "La Frutería"
+    },
+    {
+      "id": "efabd8c33c3ad8c6",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-S59",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.3125,
+          "xmax": 0.932617,
+          "ymin": 0.080586,
+          "ymax": 0.936508
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/8090/8435461678_2209cf21bd_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/zeevveez/8435461678",
+      "autor": "zeevveez",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Frozen Water in a Plastic Bag"
+    },
+    {
+      "id": "88cab2acf9fe0a58",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S02",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.091582,
+          "xmax": 0.80666,
+          "ymin": 0.13625,
+          "ymax": 0.698125
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/9/8595/16218254789_e585b56370_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/froggymurder/16218254789",
+      "autor": "dannyalexmac",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Untitled"
+    },
+    {
+      "id": "5e953ab836fdff3d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S04",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.062092,
+          "xmax": 0.906863,
+          "ymin": 0.124183,
+          "ymax": 0.767974
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/6/5093/5460359384_4d1472d43b_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/26958633@N02/5460359384/",
+      "autor": "Junpei Abe",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "ヤマダで展示品のデジカメを買ったら、箱が無いとの事でくちゃくちゃのビニール袋で渡されました。"
+    },
+    {
+      "id": "b3bbb4237783bf87",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S05",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.34375,
+          "xmax": 0.935,
+          "ymin": 0.061667,
+          "ymax": 0.816667
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/4/8673071_814ae9fd8b_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/justinbaeder/8673071",
+      "autor": "Justin Baeder",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "What I Bought"
+    },
+    {
+      "id": "18e14641547f7e6d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S09",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0,
+          "xmax": 0.999062,
+          "ymin": 0.034375,
+          "ymax": 0.960625
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/4/3463/3935508202_d7cb70bd78_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mikebaird/3935508202",
+      "autor": "Mike Baird",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Each Trash Bag is inventoried and weighed 19Sept2009.  2009 25th Anniversary Coastal Cleanup Field Trip to the Morro Bay, CA Sandspit."
+    },
+    {
+      "id": "81c0f25d4cfe878a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S11",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.00125,
+          "xmax": 0.999375,
+          "ymin": 0.305211,
+          "ymax": 0.999173
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/5/4120/4740221231_f112f34232_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/dweickhoff/4740221231",
+      "autor": "David  Eickhoff",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bat sp._Hawaii fossil"
+    },
+    {
+      "id": "a3a613df8f27e51d",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S14",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0,
+          "xmax": 0.997917,
+          "ymin": 0.3925,
+          "ymax": 0.99875
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/4/3609/3675095481_1d9b241ff7_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/asobitsuchiya/3675095481",
+      "autor": "asobi tsuchiya",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Shark"
+    },
+    {
+      "id": "9ed3301646572417",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S16",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.00375,
+          "xmax": 0.749375,
+          "ymin": 0.329167,
+          "ymax": 0.999167
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/4073/4878507237_97452251eb_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rachelmedina/4878507237",
+      "autor": "Rachel Medina",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Untitled"
+    },
+    {
+      "id": "554e07b2dc983163",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S18",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0,
+          "xmax": 0.861667,
+          "ymin": 0.0,
+          "ymax": 0.93
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/1396/5140455816_2b1e482b94_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/studioroosegaarde/5140455816",
+      "autor": "Studio Roosegaarde",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "first book copy!-'Interactive landscapes' Daan Roosegaarde"
+    },
+    {
+      "id": "c5ac8c8210c6f355",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "SE-S23",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0,
+          "xmax": 0.864375,
+          "ymin": 0.0,
+          "ymax": 0.999063
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/5239/14206432674_44335226dc_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/martius/14206432674",
+      "autor": "Manuel",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "¿Cerezas?"
+    },
+    {
+      "id": "bd3927e41f463052",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-P03",
+      "clase": "bolsa",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.04625,
+          "xmax": 0.36375,
+          "ymin": 0.028143,
+          "ymax": 0.91182
+        },
+        {
+          "clase": "bolsa",
+          "xmin": 0.3325,
+          "xmax": 0.965,
+          "ymin": 0.144465,
+          "ymax": 0.996248
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/8499/8328110696_b0a07c6816_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/stevendepolo/8328110696",
+      "autor": "Steven Depolo",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Grand Rapids Montessori School Harvest Festival October 30, 2012 2"
+    },
+    {
+      "id": "13006173cef6cc5e",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-P11",
+      "clase": "bolsa",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.0575,
+          "xmax": 0.539375,
+          "ymin": 0.129167,
+          "ymax": 0.968333
+        },
+        {
+          "clase": "bolsa",
+          "xmin": 0.46125,
+          "xmax": 0.92875,
+          "ymin": 0.041667,
+          "ymax": 0.65
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/4/3102/2788793181_5f74c48525_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/kun-1119/2788793181/",
+      "autor": "阿坤 Wang kun hung",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "970823 002"
+    },
+    {
+      "id": "30f14d9b0feb175a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "S-P12",
+      "clase": "bolsa",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.1525,
+          "xmax": 0.8075,
+          "ymin": 0.036928,
+          "ymax": 0.946824
+        },
+        {
+          "clase": "bolsa",
+          "xmin": 0.630625,
+          "xmax": 0.90625,
+          "ymin": 0.145495,
+          "ymax": 0.61226
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/1/60/167934944_e6fa9713c3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/recyclethis/167934944",
+      "autor": "How can I recycle this",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "carrier_bags"
+    },
+    {
+      "id": "dcfed644b54e2391",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-S22",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.06875,
+          "xmax": 0.93125,
+          "ymin": 0.041406,
+          "ymax": 0.903906
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/2089/2352391295_c0dd22b6d2_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/24907186@N07/2352391295",
+      "autor": "londonista_londonist",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Plastic Bag"
+    },
+    {
+      "id": "05151ecc4b11216b",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-S31",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.2825,
+          "xmax": 0.6425,
+          "ymin": 0.011667,
+          "ymax": 0.944167
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/3/2611/3826138150_9850792423_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/ivanwalsh/3826138150",
+      "autor": "IvanWalsh.com",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "KFC Takeout packaging in China"
+    },
+    {
+      "id": "cc10aec86aad5cfa",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-S38",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.223611,
+          "xmax": 0.827778,
+          "ymin": 0.198148,
+          "ymax": 0.940741
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/6/5331/8930091353_42122f7d47_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/ghost_of_steinbergs/8930091353",
+      "autor": "Musée Steinberg&#x27;s",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Sac Fruits et Légumes Steinberg"
+    },
+    {
+      "id": "4d452abdf79bb90e",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-S45",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.140625,
+          "xmax": 0.82875,
+          "ymin": 0.211111,
+          "ymax": 0.992222
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/4/3019/3497316175_60f4cb837f_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/canarsiebk/3497316175",
+      "autor": "Mike Lieberman",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Building an Indoor Composting Bin - I ripped up the newspaper by hand. Also had to make sure that I removed any of the pages that used color ink. About 30-40 newspapers were shredded."
+    },
+    {
+      "id": "a050bb81fcc55005",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-S58",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.230355,
+          "xmax": 0.689989,
+          "ymin": 0.163987,
+          "ymax": 0.926045
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/3047/2544272762_023f98b5ef_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jonfeinstein/2544272762",
+      "autor": "Jon Feinstein",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "utilities"
+    },
+    {
+      "id": "55251023b50439fa",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "SE-S01",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.086806,
+          "xmax": 0.743056,
+          "ymin": 0.0625,
+          "ymax": 0.701705
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/1/1/2223694_8e5c8fb60c_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/plindberg/2223694",
+      "autor": "Peter Lindberg",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "X2000 Trashcan"
+    },
+    {
+      "id": "079ed1f3fa86d7c9",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "SE-S19",
+      "clase": "bolsa",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.009167,
+          "xmax": 0.999167,
+          "ymin": 0.000625,
+          "ymax": 0.880625
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/5/4004/4448129309_d231c1339b_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sooperkuh/4448129309",
+      "autor": "Ralph Aichinger",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "104"
+    },
+    {
+      "id": "ff5bc2ace3cdd410",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "S-P05",
+      "clase": "bolsa",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "bolsa",
+          "xmin": 0.182031,
+          "xmax": 0.503906,
+          "ymin": 0.196289,
+          "ymax": 0.707031
+        },
+        {
+          "clase": "bolsa",
+          "xmin": 0.484375,
+          "xmax": 0.794531,
+          "ymin": 0.21875,
+          "ymax": 0.805664
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/99/257718109_333a6d18a9_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jblyberg/257718109/",
+      "autor": "John Blyberg",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Apples!"
+    },
+    {
+      "id": "b46ac54bebfcc223",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S01",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.019531,
+          "xmax": 0.974609,
+          "ymin": 0.169271,
+          "ymax": 0.916667
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/3203/3057818973_322afb643e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/11870/3057818973",
+      "autor": "11870.com",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Galletas Vermeiren Speculoos"
+    },
+    {
+      "id": "b13cc5f7ef2110be",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S03",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.183333,
+          "xmax": 0.8375,
+          "ymin": 0.079167,
+          "ymax": 0.952778
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/3/2023/2378510596_04e54315bc_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/blakespot/2378510596",
+      "autor": "Blake Patterson",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "my new-in-box eBay'ed SGI 1600SW flat panel came in...this box"
+    },
+    {
+      "id": "dcc65bf11c3842aa",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S04",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.35625,
+          "xmax": 0.676562,
+          "ymin": 0.233645,
+          "ymax": 0.771028
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/6/5166/5282713592_387632378e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/yuko_ppp/5282713592/",
+      "autor": "Yuko Hara",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "soap box5"
+    },
+    {
+      "id": "3006e8e91c383359",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S11",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.021875,
+          "xmax": 0.87625,
+          "ymin": 0.163333,
+          "ymax": 0.844167
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/4/3839/15065489876_e8692744a6_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/isfullofcrap/15065489876",
+      "autor": "Laurence Simon (Crap Mariner)",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Tinny, peach soda"
+    },
+    {
+      "id": "bfd1f652bf9c9349",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S12",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.0675,
+          "xmax": 0.93625,
+          "ymin": 0.033333,
+          "ymax": 0.763333
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/4/3535/3202090932_d46954d6e3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/goincase/3202090932",
+      "autor": "Incase",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Kauai Kookie"
+    },
+    {
+      "id": "10c5e614bca28604",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S14",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.073242,
+          "xmax": 0.842773,
+          "ymin": 0.139501,
+          "ymax": 0.998532
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/8373/8419123952_589550b8c1_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mem0rex/8419123952",
+      "autor": "Manuel Rebic",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "DSC09337"
+    },
+    {
+      "id": "ff8734f93a19ec62",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S15",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.106461,
+          "xmax": 0.846549,
+          "ymin": 0.127376,
+          "ymax": 0.826996
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/4065/4647385501_84d1802d65_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jemimus/4647385501",
+      "autor": "Robert",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_4098"
+    },
+    {
+      "id": "08abdea64391e559",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S18",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.165,
+          "xmax": 0.808125,
+          "ymin": 0.100375,
+          "ymax": 0.907129
+        }
+      ],
+      "url_original": "https://c2.staticflickr.com/3/2917/14620858319_e3f16becc8_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/andikam/14620858319",
+      "autor": "Andreas Kambanis",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "BikeConsole lite edition for iPhone 5 and iPhone 5S"
+    },
+    {
+      "id": "758ad8fdc42c98f5",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S19",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.177344,
+          "xmax": 0.759375,
+          "ymin": 0.111458,
+          "ymax": 0.909375
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/2519/3946467147_29370d73e3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lenore-m/3946467147",
+      "autor": "Lenore Edman",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Bookend - 3"
+    },
+    {
+      "id": "5ea2c0ca1e225f11",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S20",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.120833,
+          "xmax": 0.829167,
+          "ymin": 0.084375,
+          "ymax": 0.982813
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/1348/1443697525_6c82bbf44d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/jennycu/1443697525",
+      "autor": "jencu",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "wedding favors"
+    },
+    {
+      "id": "fed917cb37831a14",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S21",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.135625,
+          "xmax": 0.800625,
+          "ymin": 0.129456,
+          "ymax": 0.878049
+        }
+      ],
+      "url_original": "https://farm5.staticflickr.com/3006/2583496186_5ab2d02293_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mccun934/2583496186",
+      "autor": "Mike McCune",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_0949"
+    },
+    {
+      "id": "07139e2d864648dc",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S23",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.141667,
+          "xmax": 0.844167,
+          "ymin": 0.259375,
+          "ymax": 0.79
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/8/7029/6725012307_4e3ae65a71_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/wordridden/6725012307",
+      "autor": "Jessica Spengler",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Giant box"
+    },
+    {
+      "id": "1ea272e7c7a9bc96",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S26",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.19625,
+          "xmax": 0.765625,
+          "ymin": 0.1225,
+          "ymax": 0.8675
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/8300/7887902624_43ca66ee5d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/pcdavid/7887902624",
+      "autor": "pc.david",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "P1000131"
+    },
+    {
+      "id": "001f52c1a67d5c52",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S29",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.053125,
+          "xmax": 0.959375,
+          "ymin": 0.15674,
+          "ymax": 0.899687
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/6059/6408006957_c3fba3dfe2_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/56151852@N06/6408006957",
+      "autor": "María Eugenia Pérez",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Caja organizadora 2"
+    },
+    {
+      "id": "1988b5e47736b31e",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S32",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.046875,
+          "xmax": 0.95625,
+          "ymin": 0.014062,
+          "ymax": 0.998438
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/9/8896/18417248181_eebb1ff368_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/verborrea/18417248181",
+      "autor": "Manolo Gómez",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "#fffffffuuuuuuuuuuuu #firstworldproblems"
+    },
+    {
+      "id": "363042e8e18fb5c6",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S42",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.013125,
+          "xmax": 0.928125,
+          "ymin": 0.086667,
+          "ymax": 0.980833
+        }
+      ],
+      "url_original": "https://farm7.staticflickr.com/7042/6922791663_de3aa28f5d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mechnine/6922791663",
+      "autor": "mechnine",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Portable Spraying Booth in 5 min"
+    },
+    {
+      "id": "183957694738e8ed",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S47",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.20625,
+          "xmax": 0.770625,
+          "ymin": 0.291667,
+          "ymax": 0.813333
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/4/3191/2984013648_7c5362abe9_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/oskay/2984013648",
+      "autor": "Windell Oskay",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "stockpumpkin - 03"
+    },
+    {
+      "id": "cc86e3fcdc18ea0a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S48",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.245,
+          "xmax": 0.86,
+          "ymin": 0.169332,
+          "ymax": 0.923801
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/4/3768/11240212486_232ecfe677_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rainsong/11240212486",
+      "autor": "Ali from Riyadh : )",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "كانت العدسة الأخيرة"
+    },
+    {
+      "id": "26c0f42ba54f6b6a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S49",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.13,
+          "xmax": 0.838,
+          "ymin": 0.069333,
+          "ymax": 0.933333
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/1/138/350326371_1b4f9eadf3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/supersentido/350326371",
+      "autor": "Supersentido",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "The Box"
+    },
+    {
+      "id": "3c6fe8117bea8e5e",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S50",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.314453,
+          "xmax": 0.647461,
+          "ymin": 0.267974,
+          "ymax": 0.735948
+        }
+      ],
+      "url_original": "https://c7.staticflickr.com/7/6240/6362283775_4597cc0685_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/bakaotaku/6362283775",
+      "autor": "Charlie",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Mikumix"
+    },
+    {
+      "id": "32f4e922747e69fa",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S52",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.20875,
+          "xmax": 0.7975,
+          "ymin": 0.039167,
+          "ymax": 0.953333
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/4/3587/3797467834_a1d0c73e2d_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/m4rlonj/3797467834",
+      "autor": "Marlon J. Manrique",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Procesador Intel E5200"
+    },
+    {
+      "id": "f5f261b6d0343d1c",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S54",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.041667,
+          "xmax": 0.941667,
+          "ymin": 0.023333,
+          "ymax": 0.986667
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/8/7466/15747937699_3e0d3252de_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sparkfun/15747937699",
+      "autor": "SparkFun Electronics",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Cubelets Six Kit"
+    },
+    {
+      "id": "090fec3522d60bad",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S56",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.129375,
+          "xmax": 0.61875,
+          "ymin": 0.206215,
+          "ymax": 0.778719
+        }
+      ],
+      "url_original": "https://c6.staticflickr.com/7/6177/6179996008_1c172fe4d3_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lindz2785/6179996008",
+      "autor": "Lindsey  Mead",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "DSC_0435"
+    },
+    {
+      "id": "0ca9b07197b732f2",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-S57",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.021875,
+          "xmax": 0.564062,
+          "ymin": 0.195833,
+          "ymax": 0.925
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/6/8222776_fc9438a652_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mrbill/8222776",
+      "autor": "Bill Bradford",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_0830"
+    },
+    {
+      "id": "bb51ebc44e92f093",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "CE-S02",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.259375,
+          "xmax": 0.775625,
+          "ymin": 0.223265,
+          "ymax": 0.900563
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/422/18634306435_f94b6af360_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/pestoverde/18634306435",
+      "autor": "Maurizio Pesce",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Google Cardboard 2"
+    },
+    {
+      "id": "0133df8024afaf02",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "CE-S10",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.027778,
+          "xmax": 0.980392,
+          "ymin": 0.089869,
+          "ymax": 0.936275
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/8107/8482412420_f55d41e644_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/seo2/8482412420/",
+      "autor": "Cristian Borquez",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Juguete nuevo #iPadmini"
+    },
+    {
+      "id": "ecc3cdfd41c054e0",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "CE-S14",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.028125,
+          "xmax": 0.97875,
+          "ymin": 0.243333,
+          "ymax": 0.870833
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/1363/1447595941_67f3a3d2cd_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/69728821@N00/1447595941",
+      "autor": "Fan Yang",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_4557.JPG"
+    },
+    {
+      "id": "07b9199c77ca174b",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "CE-S18",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.042969,
+          "xmax": 0.941406,
+          "ymin": 0.0,
+          "ymax": 0.903926
+        }
+      ],
+      "url_original": "https://c4.staticflickr.com/6/5100/5593177925_b3c7251049_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/makergear/5593177925",
+      "autor": "Rick Pollack",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "MakerGear Prusa Mendel Inside"
+    },
+    {
+      "id": "0109adbd66da7058",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "CE-S23",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.173333,
+          "xmax": 0.8875,
+          "ymin": 0.05375,
+          "ymax": 0.99375
+        }
+      ],
+      "url_original": "https://c1.staticflickr.com/3/2433/3862859529_aec84ebeaf_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/sql_samson/3862859529",
+      "autor": "Samson Loo",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "DSCN3751-1"
+    },
+    {
+      "id": "8d44a572eb06bb2a",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-P01",
+      "clase": "caja",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.026875,
+          "xmax": 0.3125,
+          "ymin": 0.373358,
+          "ymax": 0.738274
+        },
+        {
+          "clase": "caja",
+          "xmin": 0.600625,
+          "xmax": 0.811875,
+          "ymin": 0.139775,
+          "ymax": 0.391182
+        }
+      ],
+      "url_original": "https://c3.staticflickr.com/4/3844/15089088010_aaed331f89_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/wowcckorea/15089088010/",
+      "autor": "CCKorea",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMG_9887"
+    },
+    {
+      "id": "a5988e070332060f",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-P12",
+      "clase": "caja",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.528125,
+          "xmax": 0.87125,
+          "ymin": 0.455315,
+          "ymax": 0.971778
+        },
+        {
+          "clase": "caja",
+          "xmin": 0.133125,
+          "xmax": 0.53125,
+          "ymin": 0.046096,
+          "ymax": 0.936971
+        }
+      ],
+      "url_original": "https://c8.staticflickr.com/7/6235/6317509639_590da3c609_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/yuko_ppp/6317509639",
+      "autor": "Yuko Hara",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "IMGP8898"
+    },
+    {
+      "id": "1c7a3fce31215953",
+      "oi_split": "train",
+      "split": "train",
+      "codigo_revision": "C-P14",
+      "clase": "caja",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.030946,
+          "xmax": 0.836428,
+          "ymin": 0.5975,
+          "ymax": 0.991875
+        },
+        {
+          "clase": "caja",
+          "xmin": 0.073386,
+          "xmax": 0.975243,
+          "ymin": 0.066875,
+          "ymax": 0.535
+        }
+      ],
+      "url_original": "https://farm4.staticflickr.com/4112/4970299589_30b81567c4_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/betinhaartes/4970299589/",
+      "autor": "Elizabeth Lucas",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Untitled"
+    },
+    {
+      "id": "a8e997862a85e3c2",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-S05",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.341441,
+          "xmax": 0.763964,
+          "ymin": 0.577035,
+          "ymax": 0.856105
+        }
+      ],
+      "url_original": "https://farm3.staticflickr.com/7026/6517648935_987569a7df_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/bellafaye8/6517648935",
+      "autor": "Faylyne",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Shabby chic shelf"
+    },
+    {
+      "id": "0bb4b73ea006ffbc",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-S07",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.115625,
+          "xmax": 0.903125,
+          "ymin": 0.05875,
+          "ymax": 0.91375
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/6/5755/20399135833_af578e544e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lge/20399135833",
+      "autor": "LG전자",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "LG전자, ‘LG 워치 어베인 럭스’ 공개"
+    },
+    {
+      "id": "1bad0f66e2451a91",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-S09",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.205,
+          "xmax": 0.87875,
+          "ymin": 0.058325,
+          "ymax": 0.891816
+        }
+      ],
+      "url_original": "https://farm2.staticflickr.com/1040/4727966041_6330453840_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rsdio/4727966041/",
+      "autor": "Casey Marshall",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "iPhone 4 - boxed"
+    },
+    {
+      "id": "4e4aea9efcce9640",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-S34",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.1,
+          "xmax": 0.899375,
+          "ymin": 0.165701,
+          "ymax": 0.893395
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/7023/6510232991_b7b5a50f6b_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/haukeland/6510232991/",
+      "autor": "Haukeland universitetssjukehus",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Furablastin 50mg_ml 10x10ml -pakning"
+    },
+    {
+      "id": "9b8b9e832fed4af7",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-S59",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.10125,
+          "xmax": 0.7725,
+          "ymin": 0.092193,
+          "ymax": 0.811462
+        }
+      ],
+      "url_original": "https://farm8.staticflickr.com/118/304433727_066a427822_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/20179579@N00/304433727/",
+      "autor": "Michel Ngilen",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Wii Box"
+    },
+    {
+      "id": "249eb74ceeaa6e10",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "CE-S21",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.080625,
+          "xmax": 0.475,
+          "ymin": 0.019167,
+          "ymax": 0.556667
+        }
+      ],
+      "url_original": "https://farm1.staticflickr.com/5246/5258782855_0bfc57326e_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/mellis/5258782855",
+      "autor": "David Mellis",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "How to Make (Almost) Anything"
+    },
+    {
+      "id": "00886497b4fe29e5",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "CE-S24",
+      "clase": "caja",
+      "tipo": "single",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.20375,
+          "xmax": 0.64125,
+          "ymin": 0.069282,
+          "ymax": 0.967446
+        }
+      ],
+      "url_original": "https://farm6.staticflickr.com/603/21213017581_a3dd54e735_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/rapidtravelchai/21213017581",
+      "autor": "Stefan Krasowski",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Radisson Blu Plaza Xingguo Hotel Shanghai birthday cake box"
+    },
+    {
+      "id": "13c30f1e0a7b069c",
+      "oi_split": "train",
+      "split": "val",
+      "codigo_revision": "C-P16",
+      "clase": "caja",
+      "tipo": "pair",
+      "boxes": [
+        {
+          "clase": "caja",
+          "xmin": 0.253125,
+          "xmax": 0.7,
+          "ymin": 0.475,
+          "ymax": 0.922917
+        },
+        {
+          "clase": "caja",
+          "xmin": 0.564062,
+          "xmax": 0.940625,
+          "ymin": 0.20625,
+          "ymax": 0.735417
+        }
+      ],
+      "url_original": "https://c5.staticflickr.com/1/3/5050616_c72f6904aa_o.jpg",
+      "url_fuente": "https://www.flickr.com/photos/lawley/5050616",
+      "autor": "Ernie &amp; Katy Newton Lawley",
+      "licencia": "CC BY 2.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.0/",
+      "titulo": "Thai Airways flight snack"
+    }
+  ]
+}
